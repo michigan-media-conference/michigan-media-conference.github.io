@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- DRAFT: keeps search engines from listing the site while it still has placeholders. Delete this line at launch. -->
+<meta name="robots" content="noindex, nofollow">
+<title>Michigan Media Conference</title>
+<meta name="description" content="Michigan Media Conference (M2C): your launchpad into the media industry.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wdth,wght@62..125,400..800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* VOICE: student-run, bold, editorial: reads like a media brand, not a tech product.
+   IDEA: the site is a stack of media: magazine pages, newspapers, film.
+   PICTURE: hero with props drifting in focus; scroll-stacked magazine pages (one per programming area);
+            the board as a flip-through magazine; partner logos on a moving strip.
+   COLOUR and TYPE: white page, black ink, hot pink #fe0081 (brand kit); Anton display, Archivo text,
+            Instrument Serif italic for editorial accents.
+   LAYOUT: tabs — Home, About, Team, Speakers, Recruitment, 2027 Summit, Contact — each closing on a tagline footer. */
+
+/* ===== Brand colours: change these to re-skin the whole site ===== */
+:root{--pink:#fe0081;--pinkd:#d4006c;--ink:#000;--bg:#fff;--paper:#f6f3ee;--mute:#5a5a5a;--line:#e2e2e2;--soft:#f4f4f4}
+
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px;color-scheme:light}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Archivo,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;text-transform:uppercase;line-height:.98;letter-spacing:.005em;text-wrap:balance;margin:0}
+h1{font-size:clamp(46px,7.4vw,104px)}h2{font-size:clamp(34px,4.6vw,60px)}
+h3{font:700 20px/1.2 Archivo,sans-serif;font-stretch:112%;margin:0}
+p{margin:0}a{color:inherit}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;text-transform:none;letter-spacing:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(64px,9vw,120px) max(5vw,16px) 0}
+.kicker{font:800 12px/1.2 Archivo,sans-serif;font-stretch:125%;text-transform:uppercase;letter-spacing:.08em;color:var(--pinkd);margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.kicker::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--pink)}
+.lede{color:var(--mute);font-size:18px;margin-top:18px;max-width:38em}
+.small{font-size:13px;color:var(--mute);margin-top:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;font:800 13px Archivo,sans-serif;font-stretch:118%;text-transform:uppercase;letter-spacing:.05em;text-decoration:none;border:1.5px solid var(--ink);cursor:pointer;white-space:nowrap;transition:transform .2s,background .2s,color .2s;background:var(--bg);color:var(--ink)}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn.pri{background:var(--pinkd);border-color:var(--pinkd);color:#fff}.btn.pri:hover{background:var(--ink);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+/* M2C logo: the brand cube from the board's Canva file, built from its three letter images
+   (positions and the M's 25.77° turn taken from the Canva file) so the letters can snap together. */
+span.cube{display:block;position:relative;aspect-ratio:711.92/822.1;height:auto}
+span.cube.cube>img{position:absolute;display:block;max-width:none;object-fit:fill}
+span.cube>img.lm{left:8.916%;top:12.896%;width:82.168%;height:51.786%;transform:rotate(25.7749deg)}
+span.cube>img.l2{left:7.7%;top:33.769%;width:63.894%;height:60.339%}
+span.cube>img.lc{left:29.866%;top:33.769%;width:70.133%;height:66.231%}
+span.cube.inv>img:not(.pk){filter:brightness(0) invert(1)}
+.cube.anim>img{animation:snap .9s cubic-bezier(.2,.9,.25,1.2) both}
+.cube.anim>.lm{--d:translate(0,-34%) rotate(25.7749deg)}.cube.anim>.l2{--d:translate(-30%,18%);animation-delay:.12s}.cube.anim>.lc{--d:translate(30%,18%);animation-delay:.24s}
+@keyframes snap{from{transform:var(--d);opacity:0}}
+/* header */
+header{position:fixed;top:0;left:0;right:0;z-index:30;padding:10px max(4vw,16px);display:flex;align-items:center;gap:20px;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
+.logo .cube{width:36px}
+.logo b{font:400 26px/1 Anton,Impact,sans-serif;letter-spacing:.01em}
+.logo small{display:block;font:800 9px/1.25 Archivo,sans-serif;font-stretch:125%;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+nav.main{display:flex;gap:2px;margin:0 auto;font-weight:600;font-size:15px}
+nav.main a{text-decoration:none;color:var(--mute);padding:10px 11px;position:relative;white-space:nowrap}
+nav.main a:hover,nav.main a[aria-current=page]{color:var(--ink)}
+nav.main a[aria-current=page]::after{content:"";position:absolute;left:50%;bottom:3px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--pink)}
+.menu{display:none;margin-left:auto;width:46px;height:46px;border:1.5px solid var(--ink);border-radius:50%;background:var(--bg);color:var(--ink);font-size:18px;cursor:pointer}
+@media(max-width:1120px){.menu{display:block}header>.btn{display:none}
+  nav.main{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;padding:8px max(5vw,16px) 18px;background:var(--bg);border-bottom:1.5px solid var(--ink)}
+  header.open nav.main{display:flex}nav.main a{padding:12px 0;font-size:18px}nav.main a[aria-current=page]::after{left:-14px;top:50%;bottom:auto;margin:-3px 0 0}}
+
+/* ================= media props (all sized in em: set --fs to scale) ================= */
+.prop{font-size:var(--fs,10px);position:relative;flex:none}
+.shadow{box-shadow:0 1.6em 3em -1.2em rgba(0,0,0,.35),0 .2em .6em rgba(0,0,0,.08)}
+/* newspaper */
+.news{width:24em;height:31em;background:var(--paper);border:1px solid #d9d3c7;padding:1.5em 1.6em;color:#111;overflow:hidden}
+.news .mast{font:400 3.1em/1 "Instrument Serif",Georgia,serif;text-align:center;letter-spacing:-.01em}
+.news .dl{display:flex;justify-content:space-between;border-top:.2em solid #111;border-bottom:.08em solid #111;margin:.6em 0 .8em;padding:.25em 0;font:700 .7em/1.2 Archivo,sans-serif;font-stretch:125%;letter-spacing:.06em;text-transform:uppercase}
+.news .hl{font:400 2.6em/.98 Anton,Impact,sans-serif;text-transform:uppercase}
+.news .cols{display:grid;grid-template-columns:1.2fr 1fr;gap:1em;margin-top:1em;height:16em}
+.lines{background:repeating-linear-gradient(#111 0 .12em,transparent .12em .9em);opacity:.28;height:100%}
+.pic{background:radial-gradient(circle,var(--pink) 32%,transparent 34%) 0 0/.7em .7em,#ffe3f1}
+.pic.ink{background:radial-gradient(circle,#111 30%,transparent 32%) 0 0/.6em .6em,#ddd}
+/* magazine cover */
+.mag{width:21em;height:28em;background:var(--pink);color:#fff;padding:1.2em 1.3em;overflow:hidden;position:relative}
+.mag .mast{font:400 8.6em/.8 Anton,Impact,sans-serif;letter-spacing:-.01em}
+.mag .iss{font:800 .75em Archivo,sans-serif;font-stretch:125%;letter-spacing:.08em;text-transform:uppercase;margin-top:.6em}
+.mag .cl{position:absolute;left:1.3em;bottom:1.4em;right:6em;font:400 1.9em/1.02 Anton,Impact,sans-serif;text-transform:uppercase}
+.mag .cl span{display:block;font:italic 400 .62em/1.2 "Instrument Serif",Georgia,serif;text-transform:none;margin-top:.3em}
+.mag .fig{position:absolute;right:-3em;top:9em;width:17em;height:17em;border-radius:50%;background:radial-gradient(circle,#000 30%,transparent 32%) 0 0/.75em .75em;opacity:.35}
+.mag .bc{position:absolute;right:1.2em;bottom:1.2em;width:4.4em;height:2.8em;background:#fff repeating-linear-gradient(90deg,#000 0 .14em,transparent .14em .3em,#000 .3em .38em,transparent .38em .55em) .4em .4em/3.6em 2em no-repeat}
+.mag.dark{background:#000}.mag.dark .fig{background:radial-gradient(circle,var(--pink) 30%,transparent 32%) 0 0/.75em .75em;opacity:.6}
+/* film strip */
+.film{width:34em;height:9em;background:#0b0b0b;padding:1.6em .6em;display:flex;gap:.6em;position:relative;overflow:hidden}
+.film::before,.film::after{content:"";position:absolute;left:0;right:0;height:.8em;background:repeating-linear-gradient(90deg,transparent 0 .5em,#f3f3f3 .5em 1.3em,transparent 1.3em 1.9em)}
+.film::before{top:.4em}.film::after{bottom:.4em}
+.film i{flex:1;background:linear-gradient(135deg,#ff7ab8,var(--pink) 45%,#3d001e)}
+.film i:nth-child(2){background:linear-gradient(160deg,#eee,#9a9a9a)}.film i:nth-child(3){background:radial-gradient(circle at 30% 40%,#fff 0 14%,var(--pink) 15% 40%,#111 41%)}
+.film i:nth-child(4){background:linear-gradient(200deg,#444,#111)}
+/* polaroid */
+.pola{width:15em;height:18.5em;background:#fff;padding:1em 1em 0;border:1px solid #e9e9e9}
+.pola .pic{height:13em}
+.pola p{font:italic 1.6em/2 "Instrument Serif",Georgia,serif;text-align:center;color:#222}
+/* ticket */
+.tix{width:24em;height:9.6em;background:var(--ink);color:#fff;display:grid;grid-template-columns:1fr 6.5em;position:relative;
+  -webkit-mask:radial-gradient(circle at 100% 50%,transparent 1.1em,#000 1.15em) right/50.5% 100% no-repeat,radial-gradient(circle at 0 50%,transparent 1.1em,#000 1.15em) left/50.5% 100% no-repeat;
+  mask:radial-gradient(circle at 100% 50%,transparent 1.1em,#000 1.15em) right/50.5% 100% no-repeat,radial-gradient(circle at 0 50%,transparent 1.1em,#000 1.15em) left/50.5% 100% no-repeat}
+.tix .a{padding:1.2em 1.6em;border-right:.15em dashed #555}
+.tix small{display:block;font:800 .7em Archivo,sans-serif;font-stretch:125%;letter-spacing:.1em;text-transform:uppercase;color:var(--pink)}
+.tix b{display:block;font:400 2.6em/1 Anton,Impact,sans-serif;text-transform:uppercase;margin-top:.15em}
+.tix .b{display:grid;place-items:center;font:400 1.4em/1 Anton,Impact,sans-serif;writing-mode:vertical-rl;letter-spacing:.06em}
+/* TV */
+.tv{width:26em;height:19em;background:#111;border-radius:1.6em;padding:1.4em;position:relative}
+.tv .scr{position:relative;height:100%;border-radius:.8em;overflow:hidden;background:linear-gradient(90deg,#fff 0 14.3%,#ffd1e7 0 28.6%,#ff7ab8 0 42.9%,var(--pink) 0 57.2%,#a3004f 0 71.5%,#3d001e 0 85.8%,#000 0)}
+.tv .lt{position:absolute;left:0;right:0;bottom:2.2em;display:flex;align-items:stretch;font:400 1.5em/1 Anton,Impact,sans-serif;text-transform:uppercase}
+.tv .lt b{background:var(--pink);color:#fff;padding:.35em .5em;font-weight:400}
+.tv .lt span{flex:1;background:#fff;color:#000;padding:.35em .5em;white-space:nowrap;overflow:hidden}
+.tv .tk{position:absolute;left:0;right:0;bottom:0;height:2.2em;background:#000;color:#fff;overflow:hidden;font:700 .9em/2.45 Archivo,sans-serif;white-space:nowrap}
+.tv .tk span{display:inline-block;padding-left:100%;animation:tick 14s linear infinite}
+@keyframes tick{to{transform:translateX(-100%)}}
+/* clapperboard */
+.clap{width:22em;height:17em;position:relative}
+.clap .top{height:3.4em;background:repeating-linear-gradient(120deg,#000 0 2.2em,#fff 2.2em 4.4em);border:.25em solid #000;transform-origin:0 100%;transform:rotate(-12deg);animation:clap 3.2s ease-in-out infinite}
+@keyframes clap{0%,70%,100%{transform:rotate(-12deg)}78%{transform:rotate(0)}}
+.clap .body{height:13.6em;background:#111;color:#fff;padding:1em 1.2em;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr auto;gap:.4em 1em;font:700 .95em/1.2 Archivo,sans-serif;font-stretch:125%;text-transform:uppercase;letter-spacing:.06em}
+.clap .body b{grid-column:1/-1;font:400 4em/1 Anton,Impact,sans-serif;letter-spacing:.02em;color:var(--pink)}
+.clap .body span{border-top:.12em solid #555;padding-top:.4em}
+/* phone + social post */
+.phone{width:15em;height:30em;background:#111;border-radius:2.4em;padding:.8em;position:relative}
+.phone .scr{height:100%;border-radius:1.8em;background:#fff;overflow:hidden;padding:2.2em 1em 1em;display:flex;flex-direction:column;gap:.7em}
+.phone .hd{display:flex;align-items:center;gap:.6em;font:700 .95em Archivo,sans-serif}
+.phone .hd i{width:2.2em;height:2.2em;border-radius:50%;background:conic-gradient(var(--pink),#ffb3d6,var(--pink));padding:.2em}
+.phone .post{flex:1;border-radius:.6em}
+.phone .ac{display:flex;align-items:center;gap:.6em;font:800 1em Archivo,sans-serif}
+.heart{width:1.6em;height:1.6em;color:var(--pink);animation:beat 1.6s ease-in-out infinite}
+@keyframes beat{0%,60%,100%{transform:scale(1)}30%{transform:scale(1.28)}}
+.phone .cap{height:2.6em}
+/* streaming screen */
+.stream{width:32em;height:20em;background:#0c0c0c;border-radius:1em;padding:1.4em;color:#fff;display:grid;grid-template-rows:auto 1fr auto;gap:1em;overflow:hidden}
+.stream .sh2{border-radius:.6em;background:linear-gradient(90deg,#000 10%,transparent),radial-gradient(circle at 75% 40%,var(--pink),#3d001e 70%);padding:1.2em;display:flex;flex-direction:column;justify-content:flex-end}
+.stream .sh2 b{font:400 2.6em/1 Anton,Impact,sans-serif;text-transform:uppercase}
+.stream .sh2 span{font:800 .7em Archivo,sans-serif;font-stretch:125%;letter-spacing:.08em;text-transform:uppercase;color:#ffb3d6}
+.stream .row{display:grid;grid-template-columns:repeat(4,1fr);gap:.6em;height:5em}
+.stream .row i{border-radius:.4em;background:linear-gradient(160deg,#333,#111)}.stream .row i:nth-child(2){background:linear-gradient(160deg,var(--pink),#6e0036)}
+.stream .bar{height:.3em;background:#333;border-radius:1em;position:relative;overflow:hidden}
+.stream .bar::after{content:"";position:absolute;inset:0;width:40%;background:var(--pink);animation:play 9s linear infinite}
+@keyframes play{from{width:8%}to{width:96%}}
+/* ad page with chart */
+.ads{width:24em;height:30em;background:#fff;border:1px solid #ddd;padding:1.6em;display:flex;flex-direction:column;gap:1em;color:#111}
+.ads .adtag{font:800 .75em Archivo,sans-serif;font-stretch:125%;letter-spacing:.1em;text-transform:uppercase;color:var(--pinkd)}
+.ads b{font:400 3.6em/.92 Anton,Impact,sans-serif;text-transform:uppercase}
+.ads .chart{flex:1;display:flex;align-items:flex-end;gap:.8em;border-bottom:.15em solid #111;padding-top:1em}
+.ads .chart i{flex:1;background:#111;height:var(--h);transform-origin:bottom;animation:grow 2.4s cubic-bezier(.2,.8,.2,1) infinite alternate}
+.ads .chart i:last-child{background:var(--pink)}
+@keyframes grow{from{transform:scaleY(.35)}}
+/* press pass */
+.pass{width:17em;height:25em;background:#fff;border-radius:1em;border:1px solid #ddd;overflow:hidden;position:relative;display:flex;flex-direction:column}
+.pass::before{content:"";position:absolute;left:50%;top:.9em;width:3.4em;height:.7em;margin-left:-1.7em;border-radius:1em;background:#e9e9e9}
+.pass .p{margin-top:2.6em;background:var(--pink);color:#fff;font:400 3.4em/1.2 Anton,Impact,sans-serif;text-align:center;letter-spacing:.12em}
+.pass .ph{margin:1.2em auto .8em;width:7.4em;height:8.4em;background:var(--soft);display:grid;place-items:center}
+.pass .ph .cube{width:55%}
+.pass .nm{height:.9em;margin:.3em 2.4em;background:#111;border-radius:.2em}.pass .nm.s{background:#ccc;margin-right:5em}
+.pass .ft{margin-top:auto;background:#000;color:#fff;font:800 .75em/2.6 Archivo,sans-serif;font-stretch:125%;letter-spacing:.1em;text-transform:uppercase;text-align:center}
+
+/* ================= HOME: hero ================= */
+.hero{position:relative;height:100svh;min-height:620px;overflow:hidden;background:var(--bg)}
+.stage-props{position:absolute;inset:0;z-index:1}
+.stage-props .prop{position:absolute;--fs:clamp(6px,.74vw,11px);transform:translate3d(var(--tx,0px),var(--ty,0px),0) rotate(var(--rot,0deg));will-change:transform;filter:blur(var(--blur,0px))}
+.stage-props .prop{animation:focus 1.6s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--dl,0s)}
+@keyframes focus{from{filter:blur(10px);opacity:0}}
+.headline{position:absolute;left:50%;top:50%;z-index:3;width:min(980px,90vw);text-align:center;transform:translate(-50%,calc(-50% + var(--hy,0px)));opacity:var(--ho,1)}
+.headline h1{font-size:clamp(54px,9.4vw,150px);line-height:.92}
+.headline h1 em{font-style:normal;color:var(--pink)}
+.headline h1 .w{display:inline-block;animation:up .9s cubic-bezier(.2,.8,.2,1) both}
+.headline h1 .w:nth-child(2){animation-delay:.12s}.headline h1 .w:nth-child(3){animation-delay:.24s}
+@keyframes up{from{transform:translateY(40%);opacity:0}}
+.headline p{margin:18px auto 26px;max-width:34em;font-size:clamp(16px,1.5vw,19px);color:#333;background:rgba(255,255,255,.82);padding:4px 10px;border-radius:6px}
+.headline p b{color:#000}
+.headline .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.scrollcue{position:absolute;left:50%;bottom:44px;z-index:5;transform:translateX(-50%);font:800 11px Archivo,sans-serif;font-stretch:125%;letter-spacing:.12em;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:8px;opacity:var(--ho,1)}
+.scrollcue i{width:1.5px;height:30px;background:linear-gradient(#111 50%,transparent 0) 0 0/100% 200%;animation:cue 1.4s linear infinite}
+@keyframes cue{to{background-position:0 -60px}}
+@media(max-width:760px){.stage-props .prop{--fs:clamp(5px,1.5vw,8px)}.stage-props .hide-sm{display:none}
+  .stage-props .p-news{left:66%!important;top:9%!important}.stage-props .p-mag{left:-12%!important;top:75%!important}.stage-props .p-pola{left:72%!important;top:72%!important}.stage-props .prop{opacity:.9}}
+
+/* ================= HOME: scroll text reveal (MAM) ================= */
+.say{padding:clamp(90px,12vw,170px) max(5vw,16px)}
+.say p{max-width:1100px;margin:0 auto;font:400 clamp(34px,5.2vw,74px)/1.04 Anton,Impact,sans-serif;text-transform:uppercase;text-align:center;text-wrap:balance}
+.say .w{opacity:.14;transition:opacity .25s,color .25s}.say .w.on{opacity:1}.say .w.pk.on{color:var(--pink)}
+
+/* ================= HOME: stacked magazine pages (Harvard) ================= */
+.issue{position:relative;--n:7}
+.issue-pin{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;place-items:center;background:var(--paper)}
+.issue-head{position:absolute;left:max(4vw,16px);right:max(4vw,16px);top:84px;display:flex;justify-content:space-between;align-items:baseline;gap:16px;z-index:40;font:800 12px Archivo,sans-serif;font-stretch:125%;letter-spacing:.1em;text-transform:uppercase}
+.issue-head b{font:400 clamp(22px,2.6vw,34px)/1 Anton,Impact,sans-serif;letter-spacing:.01em}
+.issue-head .count{font:400 clamp(22px,2.6vw,34px)/1 Anton,Impact,sans-serif;letter-spacing:.02em}
+@media(max-width:760px){.issue-head .lg{display:none}}
+.issue-bar{position:absolute;left:0;bottom:0;height:5px;background:var(--pink);width:calc(var(--ip,0)*100%);z-index:40}
+.page{position:absolute;left:50%;top:calc(50% + 30px);width:min(1120px,90vw);height:min(620px,calc(100svh - 190px));margin:calc(min(620px,calc(100svh - 190px))/-2) 0 0 calc(min(1120px,90vw)/-2);
+  background:#fff;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);overflow:hidden;will-change:transform;box-shadow:0 40px 80px -40px rgba(0,0,0,.45),0 2px 6px rgba(0,0,0,.08);transform-origin:50% 100%}
+.page:nth-child(even){background:#000;color:#fff}
+.page .art{position:relative;display:grid;place-items:center;overflow:hidden;background:var(--soft)}
+.page:nth-child(even) .art{background:#161616}
+.page:nth-child(3n) .art{background:#ffe3f1}
+.page .art .prop{--fs:clamp(6px,min(.95vw,1.5vh),12px)}
+.page .txt{padding:clamp(24px,4vw,56px);display:flex;flex-direction:column}
+.page .no{font:400 clamp(64px,8vw,120px)/.8 Anton,Impact,sans-serif;color:transparent;-webkit-text-stroke:1.5px var(--st,#000)}
+.page:nth-child(even) .no{--st:#fff}
+.page h3{font:400 clamp(40px,5vw,76px)/.95 Anton,Impact,sans-serif;text-transform:uppercase;margin-top:auto}
+.page p{font:italic clamp(20px,1.9vw,28px)/1.2 "Instrument Serif",Georgia,serif;margin-top:16px;max-width:20em;opacity:.85}
+.page .chips{display:flex;gap:8px;margin-top:22px;flex-wrap:wrap}
+.chipx{display:inline-flex;align-items:center;min-height:30px;padding:0 12px;background:#fff;color:#000;border:1.5px solid #000;font:800 11px Archivo,sans-serif;font-stretch:125%;letter-spacing:.08em;text-transform:uppercase}
+.chipx.p{background:var(--pinkd);border-color:var(--pinkd);color:#fff}
+@media(max-width:820px){.page{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}.page .art .prop{--fs:clamp(5px,1.6vw,9px)}.page .no{display:none}.page h3{margin-top:0}.page .txt{padding:22px}}
+.issue.static .issue-pin{position:relative;height:auto;display:block;padding:150px max(4vw,16px) 40px}
+.issue.static .page{position:relative;left:auto;top:auto;margin:0 auto 24px;transform:none!important}
+
+/* ================= marquee (partners / where we've been) ================= */
+.marq{overflow:hidden;border-block:1.5px solid var(--ink);padding:22px 0;position:relative;background:var(--bg)}
+.marq.dark{background:#000;color:#fff;border-color:#000}
+.marq .lbl{position:absolute;left:0;top:0;bottom:0;z-index:2;display:flex;align-items:center;padding:0 22px 0 max(4vw,16px);background:inherit;font:800 12px Archivo,sans-serif;font-stretch:125%;letter-spacing:.1em;text-transform:uppercase;box-shadow:20px 0 20px -6px var(--bg)}
+.marq.dark .lbl{box-shadow:20px 0 20px -6px #000}
+.marq .track{display:flex;align-items:center;width:max-content;gap:0;animation:marq var(--dur,40s) linear infinite}
+.marq:hover .track{animation-play-state:paused}
+@keyframes marq{to{transform:translateX(-50%)}}
+.mk{display:flex;align-items:center;gap:14px;padding:0 34px;text-decoration:none;white-space:nowrap;font:400 clamp(22px,2.6vw,34px)/1 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.01em;transition:color .2s}
+a.mk:hover{color:var(--pink)}
+.mk::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--pink);margin-left:34px}
+.mk.big{font-size:clamp(34px,4.4vw,58px)}
+.mk img{height:34px;width:auto;display:block}
+/* logo strip, styled like maceywoodburn.com: one-colour silhouettes, soft faded edges, no dots, pauses on hover */
+.marq .win{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+.mk.lg{padding:0 clamp(26px,4vw,56px)}.mk.lg::after{display:none}
+.mk.lg img{filter:brightness(0);opacity:.82;transition:opacity .2s}
+.mk.lg:hover img{opacity:1}
+.marq.dark .mk.lg img{filter:brightness(0) invert(1)}
+.marq.serif .mk{font:italic 400 clamp(28px,3.2vw,44px)/1 "Instrument Serif",Georgia,serif;text-transform:none}
+@media(max-width:700px){.marq .lbl{position:static;padding:0 16px 14px;box-shadow:none}}
+
+/* ================= HOME: explore cards (tilted index cards) ================= */
+.explore{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:clamp(32px,5vw,56px)}
+.go{position:relative;display:flex;flex-direction:column;gap:6px;padding:26px 24px 22px;background:#fff;border:1.5px solid var(--ink);border-radius:14px;text-decoration:none;min-height:200px;transform:rotate(var(--r,0deg));transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.go:nth-child(3n+1){--r:-1.6deg}.go:nth-child(3n+2){--r:1.2deg}.go:nth-child(3n){--r:-.6deg}
+.go:hover{transform:rotate(0) translateY(-6px);box-shadow:0 22px 40px -24px rgba(0,0,0,.45)}
+.go::before{content:"";position:absolute;top:-11px;left:50%;width:74px;height:22px;margin-left:-37px;background:rgba(254,0,129,.28);transform:rotate(-3deg)}
+.go .n{font:400 32px/1 Anton,Impact,sans-serif;text-transform:uppercase}
+.go p{color:var(--mute);font-size:15px}
+.go .ar{margin-top:auto;font:italic 22px "Instrument Serif",Georgia,serif;color:var(--pinkd)}
+.go.pk{background:var(--pink);border-color:var(--pink);color:#fff}.go.pk p{color:#ffe3f1}.go.pk .ar{color:#fff}.go.pk::before{background:rgba(0,0,0,.25)}
+.go.bk{background:#000;color:#fff}.go.bk p{color:#bbb}.go.bk .ar{color:#ff7ab8}
+@media(max-width:900px){.explore{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.explore{grid-template-columns:minmax(0,1fr)}}
+
+/* ================= giant tagline bands ================= */
+.bands{padding:clamp(70px,9vw,120px) 0 0;overflow:hidden}
+.bandx{display:flex;width:max-content;white-space:nowrap;font:400 clamp(48px,8vw,118px)/1.12 Anton,Impact,sans-serif;text-transform:uppercase;will-change:transform}
+.bandx.pk{background:var(--pink);color:#fff;transform-origin:center}
+.bandx.ol span{color:transparent;-webkit-text-stroke:1.5px var(--ink)}
+.bandx span{flex:none;padding:0 .3em}
+.bandx span::after{content:"✦";display:inline-block;margin-left:.6em;font-size:.5em;vertical-align:middle;color:currentColor}
+.bandx.ol span::after{color:var(--pink);-webkit-text-stroke:0}
+.tilt{transform:rotate(-2deg);margin:0 -2vw}
+
+/* ================= page headers (masthead) ================= */
+.phead{position:relative;overflow:hidden;padding:calc(84px + clamp(28px,4vw,44px)) max(5vw,16px) clamp(56px,7vw,88px);border-bottom:1.5px solid var(--ink);isolation:isolate}
+.masthead{max-width:1240px;margin:0 auto 34px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:3px solid var(--ink);border-bottom:1px solid var(--ink);padding:7px 0;font:800 11px Archivo,sans-serif;font-stretch:125%;letter-spacing:.1em;text-transform:uppercase}
+.masthead b{color:var(--pinkd)}
+.phead .txt{max-width:min(46em,calc(100% - min(34vw,420px)))}
+.phead h1 .w{display:inline-block;animation:up .9s cubic-bezier(.2,.8,.2,1) both}
+.phead .lede{max-width:34em}
+.phead .props{position:absolute;right:max(3vw,12px);bottom:-60px;width:min(36vw,440px);height:min(30vw,380px);z-index:-1;pointer-events:none}
+.phead .props .prop{position:absolute;--fs:clamp(5px,.62vw,9px);transform:translateY(var(--py,0px)) rotate(var(--rot,0deg));will-change:transform}
+@media(max-width:820px){.phead .txt{max-width:none}.phead .props{opacity:.22;width:70vw;right:-14vw}}
+
+/* section tagline footers */
+.tag{display:flex;align-items:center;gap:14px;max-width:1240px;margin:clamp(64px,8vw,100px) auto 0;padding:18px 0;border-top:1.5px solid var(--ink);font:400 clamp(17px,2vw,24px)/1.15 Anton,Impact,sans-serif;text-transform:uppercase}
+.tag .cube{width:30px;flex:none}
+.tag i{flex:1;height:1.5px;min-width:24px;background:var(--ink);transform-origin:left;transform:scaleX(0);transition:transform 1.2s ease}
+.tag.in i{transform:scaleX(1)}
+.tag>span:not(.cube)::after{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--pink);margin-left:12px;vertical-align:middle}
+.view>.tag{margin-left:max(5vw,16px);margin-right:max(5vw,16px)}
+@media(min-width:1350px){.view>.tag{margin-left:auto;margin-right:auto}}
+
+/* ================= ABOUT ================= */
+.edit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.edit p{font-size:18px;color:#222}.edit p+p{margin-top:16px}
+.dropcap::first-letter{float:left;font:400 5.4em/.8 Anton,Impact,sans-serif;margin:.06em .12em 0 0;color:var(--pink)}
+.pull{font:italic clamp(28px,3.4vw,46px)/1.1 "Instrument Serif",Georgia,serif;border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);padding:22px 0}
+.pull b{font-style:normal;font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;color:var(--pinkd)}
+@media(max-width:820px){.edit{grid-template-columns:minmax(0,1fr)}}
+.aims{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:clamp(40px,6vw,72px)}
+.card{background:#fff;border:1.5px solid var(--ink);border-radius:14px;padding:28px;transform:rotate(var(--r,0deg));transition:transform .35s}
+.card:nth-child(1){--r:-1.4deg}.card:nth-child(2){--r:1deg;background:#000;color:#fff}.card:nth-child(3){--r:-.6deg;background:var(--pink);color:#fff;border-color:var(--pink)}
+.card:hover{transform:rotate(0) translateY(-4px)}
+.card p{font-size:16px;margin-top:10px;opacity:.85}
+.card .num{font:400 52px/1 Anton,Impact,sans-serif;margin-bottom:16px;color:transparent;-webkit-text-stroke:1.5px var(--st,#000)}
+.card:nth-child(n+2) .num{--st:#fff}
+/* mission + vision as a magazine spread that opens on scroll */
+.spread{perspective:1800px;margin-top:clamp(56px,8vw,96px)}
+.spread .bk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);box-shadow:0 40px 70px -40px rgba(0,0,0,.5)}
+.spread article{position:relative;padding:clamp(30px,5vw,64px);min-height:440px;overflow:hidden;background:#fff;border:1.5px solid var(--ink)}
+.spread .m{transform-origin:100% 50%;transform:rotateY(calc(var(--open,1)*70deg));border-right:0;background:linear-gradient(90deg,#fff 88%,#eee)}
+.spread .v{background:#000;color:#fff;border-color:#000}
+.spread .letter{font:400 200px/.8 Anton,Impact,sans-serif;position:absolute;right:18px;bottom:-10px;color:transparent;-webkit-text-stroke:2px var(--pink);opacity:.7}
+.spread h3{font:400 clamp(30px,3.4vw,46px)/1 Anton,Impact,sans-serif;text-transform:uppercase;margin-bottom:18px}
+.spread p{font-size:17px;line-height:1.7;position:relative;max-width:30em}
+.spread .v p{color:#ddd}.spread strong{color:inherit}.spread .v strong{color:#fff}
+.spread .folio{position:absolute;bottom:16px;left:clamp(30px,5vw,64px);font:800 10px Archivo,sans-serif;font-stretch:125%;letter-spacing:.1em;text-transform:uppercase;opacity:.6}
+.focus{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;position:relative}
+.focus span{padding:6px 12px;border:1px solid #555;border-radius:999px;font-size:13px;font-weight:600}
+@media(max-width:900px){.aims{grid-template-columns:minmax(0,1fr)}.spread .bk{grid-template-columns:minmax(0,1fr)}.spread .m{transform:none;border-right:1.5px solid var(--ink)}}
+
+/* ================= TEAM: the board as a flip-through magazine ================= */
+.bookwrap{position:relative;margin-top:24px}
+.book{position:relative;width:min(1040px,94vw,calc((100svh - 190px)*1.5));margin:0 auto;aspect-ratio:1.5;perspective:2600px;transition:transform .9s cubic-bezier(.3,.1,.2,1)}
+.book.closed{transform:translateX(-25%)}.book.end{transform:translateX(25%)}
+.leaf{position:absolute;left:50%;top:0;width:50%;height:100%;transform-origin:0 50%;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.35,.05,.2,1);cursor:pointer}
+.leaf.flipped{transform:rotateY(-180deg)}
+.pg{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fff;overflow:hidden;border:1px solid #ddd}
+.pg.back{transform:rotateY(180deg)}
+.pg.front{box-shadow:inset 18px 0 24px -18px rgba(0,0,0,.35)}.pg.back{box-shadow:inset -18px 0 24px -18px rgba(0,0,0,.35)}
+.pgi{position:absolute;inset:0;padding:clamp(16px,2.6vw,34px);display:flex;flex-direction:column}
+.folio{display:flex;justify-content:space-between;font:800 9px Archivo,sans-serif;font-stretch:125%;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:14px}
+/* cover */
+.pgi.cover{background:var(--pink);color:#fff;padding:clamp(16px,2.4vw,30px)}
+.pgi.cover .mast{font:400 clamp(70px,12vw,170px)/.78 Anton,Impact,sans-serif}
+.pgi.cover .iss{font:800 11px Archivo,sans-serif;font-stretch:125%;letter-spacing:.12em;text-transform:uppercase;margin-top:12px;display:flex;justify-content:space-between}
+.pgi.cover .big{margin-top:auto;font:400 clamp(30px,3.6vw,52px)/.95 Anton,Impact,sans-serif;text-transform:uppercase}
+.pgi.cover .big span{display:block;font:italic 400 .5em/1.2 "Instrument Serif",Georgia,serif;text-transform:none;margin-top:8px}
+.pgi.cover .cube{position:absolute;right:-6%;top:30%;width:52%;opacity:.95}
+.pgi.cover .bc{position:absolute;right:18px;bottom:18px;width:64px;height:42px;background:#fff repeating-linear-gradient(90deg,#000 0 2px,transparent 2px 4px,#000 4px 5px,transparent 5px 8px) 6px 6px/52px 30px no-repeat}
+.pgi.cover .hint{position:absolute;left:clamp(16px,2.4vw,30px);bottom:clamp(16px,2.4vw,30px);font:800 11px Archivo,sans-serif;font-stretch:125%;letter-spacing:.1em;text-transform:uppercase;display:none}
+/* contents */
+.pgi.toc h4{font:400 clamp(30px,3.4vw,50px)/1 Anton,Impact,sans-serif;text-transform:uppercase;margin:0 0 12px}
+.toc ol{list-style:none;margin:0;padding:0;overflow:auto;flex:1}
+.toc li button{display:flex;width:100%;align-items:baseline;gap:8px;padding:5px 0;border:0;border-bottom:1px dotted #bbb;background:none;font:600 clamp(12px,1.15vw,15px)/1.3 Archivo,sans-serif;text-align:left;cursor:pointer;color:inherit}
+.toc li button:hover{color:var(--pinkd)}
+.toc li small{color:var(--mute);font-weight:500;margin-left:auto;white-space:nowrap}
+.toc li .g{font:800 9px Archivo,sans-serif;font-stretch:125%;letter-spacing:.1em;text-transform:uppercase;color:var(--pinkd);border:0;padding:12px 0 4px}
+/* member page */
+.member .shot{flex:1;min-height:0;position:relative;overflow:hidden;background:#f1f1f1}
+.member .shot img{width:100%;height:100%;object-fit:cover;display:block}
+.noshot{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:12px;background:radial-gradient(circle,rgba(254,0,129,.35) 30%,transparent 32%) 0 0/9px 9px,#fff0f7}
+.noshot .cube{width:30%}
+.noshot>span:not(.cube){font:800 10px Archivo,sans-serif;font-stretch:125%;letter-spacing:.12em;text-transform:uppercase;color:var(--pinkd);background:#fff;padding:4px 8px}
+.member .grp{font:800 10px Archivo,sans-serif;font-stretch:125%;letter-spacing:.12em;text-transform:uppercase;color:var(--pinkd);margin-top:14px}
+.member h4{font:400 clamp(26px,3vw,46px)/.95 Anton,Impact,sans-serif;text-transform:uppercase;margin:4px 0 0}
+.member .rl{font:italic clamp(18px,1.7vw,24px)/1.2 "Instrument Serif",Georgia,serif;margin-top:4px}
+.member .li{align-self:flex-start;margin-top:12px;display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 14px;border-radius:999px;background:#000;color:#fff;text-decoration:none;font:800 11px Archivo,sans-serif;font-stretch:125%;letter-spacing:.08em;text-transform:uppercase}
+.member .li:hover{background:var(--pinkd)}
+.pgi.backc{background:#000;color:#fff;justify-content:center;align-items:flex-start;gap:18px}
+.pgi.backc .cube{width:80px}
+.pgi.backc p{font:400 clamp(28px,3.4vw,46px)/1 Anton,Impact,sans-serif;text-transform:uppercase}
+.pgi.backc p em{font-style:normal;color:var(--pink)}
+/* full-page group photo */
+.pgi.photo{padding:0;background:#111}
+.pgi.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block}
+.pgi.photo .cap{position:absolute;left:0;right:0;bottom:0;padding:70px clamp(16px,2.6vw,34px) clamp(16px,2.6vw,30px);background:linear-gradient(transparent,rgba(0,0,0,.75));color:#fff}
+.pgi.photo .k{font:800 11px Archivo,sans-serif;font-stretch:125%;letter-spacing:.12em;text-transform:uppercase;color:#fff;display:inline-block;background:var(--pink);padding:4px 8px}
+.pgi.photo p{font:400 clamp(24px,2.8vw,40px)/.95 Anton,Impact,sans-serif;text-transform:uppercase;margin-top:10px;text-wrap:balance}
+.pgi.blank{background:var(--paper);justify-content:center;align-items:center;text-align:center;color:var(--mute);font:italic 22px "Instrument Serif",Georgia,serif}
+.bookctl{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:22px}
+.bookctl button{width:52px;height:52px;border-radius:50%;border:1.5px solid var(--ink);background:#fff;font-size:20px;cursor:pointer}
+.bookctl button:hover:not(:disabled){background:#000;color:#fff}.bookctl button:disabled{opacity:.3;cursor:default}
+.bookctl span{min-width:150px;text-align:center;font:800 12px Archivo,sans-serif;font-stretch:125%;letter-spacing:.1em;text-transform:uppercase}
+/* phones: a swipeable stack of pages instead of a two-page spread */
+.deck{display:none}
+@media(max-width:860px){.book,.bookctl{display:none}
+  .deck{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px max(5vw,16px) 18px;margin:0 calc(-1*max(5vw,16px))}
+  .deck .pg{position:relative;flex:none;width:78vw;max-width:360px;aspect-ratio:.75;scroll-snap-align:center;border-radius:4px;box-shadow:0 18px 30px -20px rgba(0,0,0,.45)}
+  .pgi.cover .hint{display:block}.pgi.cover .big{margin-bottom:22px}}
+/* people grid (quick scan) */
+.group{margin-top:56px}.group h2{font-size:clamp(28px,3vw,40px);display:flex;align-items:baseline;gap:12px;margin-bottom:22px}
+.group h2 small{font:italic 400 22px "Instrument Serif",Georgia,serif;color:var(--mute);text-transform:none}
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:22px}
+.person{background:#fff;padding:10px 10px 14px;border:1px solid #e3e3e3;box-shadow:0 14px 26px -18px rgba(0,0,0,.35);transform:rotate(var(--r,0deg));transition:transform .3s}
+.person:nth-child(4n+1){--r:-1.2deg}.person:nth-child(4n+2){--r:.8deg}.person:nth-child(4n+3){--r:-.4deg}.person:nth-child(4n){--r:1.3deg}
+.person:hover{transform:rotate(0) translateY(-4px)}
+.av{aspect-ratio:4/5;overflow:hidden;margin-bottom:12px;position:relative;background:#f1f1f1}
+.av img{width:100%;height:100%;object-fit:cover;display:block}
+.av .noshot .cube{width:36%}
+.person .nm{font:700 16px/1.25 Archivo,sans-serif;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+.person a.nm:hover{color:var(--pinkd)}
+.inb{font:800 10px Archivo,sans-serif;color:#fff;background:var(--pinkd);padding:1px 4px;border-radius:2px}
+.person .rl{font:italic 18px/1.2 "Instrument Serif",Georgia,serif;color:#333;margin-top:2px}
+.person .badge{display:inline-block;margin-bottom:8px;font:800 10px Archivo,sans-serif;font-stretch:125%;text-transform:uppercase;letter-spacing:.08em;padding:3px 8px;background:#000;color:#fff}
+.xlink{margin-top:36px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;color:var(--mute)}
+/* speakers: coming soon */
+.soon{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:center;padding:clamp(28px,5vw,56px);background:var(--paper);border:1.5px solid var(--ink)}
+.soon h2{font-size:clamp(32px,4vw,56px)}.soon p{font:italic clamp(20px,2vw,28px)/1.25 "Instrument Serif",Georgia,serif;margin-top:12px;max-width:26em}
+.soon .prop{--fs:clamp(6px,.7vw,10px);transform:rotate(4deg)}
+@media(max-width:820px){.soon{grid-template-columns:minmax(0,1fr)}.soon .prop{justify-self:center}}
+.grid3>.soon{grid-column:1/-1}
+
+/* ================= RECRUITMENT: timeline on a film strip ================= */
+.strip{background:#0b0b0b;padding:34px 14px;position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;border-radius:4px}
+.strip::before,.strip::after{content:"";position:absolute;left:0;right:0;height:12px;background:repeating-linear-gradient(90deg,transparent 0 10px,#eee 10px 24px,transparent 24px 34px)}
+.strip::before{top:11px}.strip::after{bottom:11px}
+.frame{background:#fff;padding:20px 18px;min-height:210px;display:flex;flex-direction:column;opacity:.35;transform:scale(.96);transition:opacity .6s,transform .6s,background .6s}
+.frame.on{opacity:1;transform:none}
+.frame .fn{font:400 34px/1 Anton,Impact,sans-serif;color:transparent;-webkit-text-stroke:1.5px #000}
+.frame.on .fn{color:var(--pink);-webkit-text-stroke:0}
+.frame .when{font:800 11px Archivo,sans-serif;font-stretch:125%;text-transform:uppercase;letter-spacing:.08em;color:var(--pinkd);margin-top:auto;padding-top:14px}
+.frame h3{font-size:17px;margin-top:4px}.frame p{color:var(--mute);font-size:14px;margin-top:4px}
+@media(max-width:1000px){.strip{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(220px,70vw);overflow-x:auto;scroll-snap-type:x mandatory}.frame{scroll-snap-align:start}}
+.rec{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:28px;margin-top:64px;align-items:start}
+.expect{display:grid;gap:12px}
+.expect div{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;align-items:start;padding:18px;background:#fff;border:1.5px solid var(--ink);border-radius:12px}
+.expect b{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#000;color:#fff;font:400 24px Anton,Impact,sans-serif}
+.expect h3{font-size:17px}.expect p{color:var(--mute);font-size:15px;margin-top:2px}
+.signup{position:relative;background:var(--paper);border:1.5px solid var(--ink);padding:clamp(26px,4vw,40px);transform:rotate(.6deg);box-shadow:0 30px 50px -36px rgba(0,0,0,.5)}
+.signup::before{content:"Apply";position:absolute;right:18px;top:-16px;transform:rotate(6deg);background:var(--pink);color:#fff;padding:6px 14px;font:400 20px Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.04em}
+.signup h2{font-size:clamp(30px,3.4vw,42px)}.signup>p{color:var(--mute);margin:8px 0 20px}
+.f{display:grid;gap:12px}
+.f label{display:grid;gap:6px;font-size:14px;font-weight:600}
+.f input,.f select{min-height:48px;border:0;border-bottom:1.5px solid var(--ink);border-radius:0;background:transparent;color:var(--ink);font:16px Archivo,sans-serif;padding:0 4px;width:100%}
+.f input:focus,.f select:focus{border-color:var(--pink);outline:none;background:#fff}
+.f .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.note{min-height:22px;font-size:14px;color:var(--pinkd)}
+@media(max-width:860px){.rec{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.f .two{grid-template-columns:minmax(0,1fr)}}
+
+/* ================= SUMMIT ================= */
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;max-width:640px}
+.facts span{display:flex;gap:8px;align-items:center;padding:9px 16px;border:1.5px solid var(--ink);border-radius:999px;background:#fff;font-size:15px}
+.facts b{color:var(--pinkd);font-weight:700}
+.draft{margin-bottom:22px;padding:12px 16px;border:1.5px dashed var(--pink);color:var(--mute);font-size:14px}
+.tabbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{min-height:44px;padding:0 18px;border:1.5px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);font:800 12px Archivo,sans-serif;font-stretch:118%;text-transform:uppercase;letter-spacing:.05em;cursor:pointer}
+.tabs button[aria-selected=true]{background:#000;color:#fff}
+.panel{margin-top:26px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.filters button{min-height:38px;padding:0 14px;border:1px solid #999;border-radius:999px;background:#fff;color:var(--ink);font:600 14px Archivo,sans-serif;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--pinkd);border-color:var(--pinkd);color:#fff}
+#sched{position:relative}
+.slot{display:grid;grid-template-columns:130px minmax(0,1fr);gap:18px;padding:18px 0;border-top:1.5px solid var(--ink)}
+.slot time{font:400 28px/1 Anton,Impact,sans-serif;white-space:nowrap}.slot time small{display:block;font:italic 17px "Instrument Serif",Georgia,serif;color:var(--mute);margin-top:6px}
+.sessions{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.sess{position:relative;padding:16px 18px;background:#fff;border:1px solid #ddd;border-left:4px solid #000}
+.sess.now{border-color:var(--pink);box-shadow:0 0 0 2px var(--pink)}
+.sess .tr{display:inline-block;font:800 10px Archivo,sans-serif;font-stretch:125%;text-transform:uppercase;letter-spacing:.08em;color:var(--pinkd);margin-bottom:6px}
+.sess h3{font-size:17px}.sess .meta{color:var(--mute);font-size:14px;margin-top:6px}
+.sess .meta a{color:var(--ink);font-weight:700;text-decoration-color:var(--pink);text-decoration-thickness:2px;text-underline-offset:3px}
+.live{position:absolute;top:12px;right:12px;font:800 10px Archivo,sans-serif;text-transform:uppercase;color:#fff;background:var(--pinkd);padding:3px 8px;border-radius:999px}
+@media(max-width:600px){.slot{grid-template-columns:minmax(0,1fr);gap:10px}}
+.grid3{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.tile{display:flex;flex-direction:column;padding:22px;background:#fff;border:1.5px solid var(--ink);border-radius:12px;text-decoration:none;transition:transform .25s,background .25s;min-height:150px}
+a.tile:hover{transform:translateY(-4px);background:var(--paper)}
+.tile .t{font:800 10px Archivo,sans-serif;font-stretch:125%;text-transform:uppercase;letter-spacing:.08em;color:var(--pinkd)}.tile h3{font-size:18px;margin-top:6px}.tile p{color:var(--mute);font-size:14px;margin-top:auto;padding-top:10px}
+.tile img{max-height:56px;max-width:80%;object-fit:contain;margin-bottom:12px;align-self:flex-start}.tile.feat img{filter:brightness(0) invert(1);max-height:72px}
+.tile.feat{grid-column:1/-1;background:#000;color:#fff;border-color:#000;min-height:190px;justify-content:flex-end}
+.tile.feat h3{font:400 clamp(30px,4vw,54px)/1 Anton,Impact,sans-serif;text-transform:uppercase}.tile.feat p{color:#bbb}.tile.feat .t{color:#ff7ab8}
+a.tile.feat:hover{background:var(--pinkd);border-color:var(--pinkd)}
+.empty{color:var(--mute);padding:20px 0;font:italic 22px "Instrument Serif",Georgia,serif}
+
+/* ================= CONTACT: a press pass ================= */
+.contact{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:34px;align-items:center;padding:clamp(28px,5vw,56px);background:#000;color:#fff;border-radius:18px;position:relative;overflow:hidden}
+.contact .kicker{color:#ff7ab8}
+.email{font:400 clamp(28px,4.4vw,56px)/1.05 Anton,Impact,sans-serif;overflow-wrap:anywhere;color:#fff;text-decoration:none;display:block;margin-top:10px}
+.email:hover{color:var(--pink)}
+.crow{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.contact .btn{background:#000;color:#fff;border-color:#fff}.contact .btn:hover{background:#fff;color:#000}.contact .btn.pri{background:var(--pinkd);border-color:var(--pinkd)}
+.contact .prop{--fs:clamp(6px,.62vw,9px);transform:rotate(5deg)}
+@media(max-width:760px){.contact{grid-template-columns:minmax(0,1fr)}.contact .prop{display:none}}
+
+/* footer */
+footer{margin-top:clamp(64px,8vw,110px);background:#000;color:#fff}
+.fin{padding:clamp(44px,6vw,76px) max(5vw,16px);display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:32px;max-width:1240px;margin:0 auto;box-sizing:content-box}
+.fin .cube{width:84px}
+.fin .big{font:400 clamp(36px,5.4vw,70px)/1 Anton,Impact,sans-serif;text-transform:uppercase;margin-top:24px;text-wrap:balance}
+.fin .big em{font-style:normal;color:var(--pink)}
+.fin nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 20px;align-content:start}
+.fin nav a{color:#bbb;text-decoration:none;padding:6px 0;font-weight:600}.fin nav a:hover{color:var(--pink)}
+.fin .small{color:#999}
+@media(max-width:760px){.fin{grid-template-columns:minmax(0,1fr)}}
+
+.view{animation:fade .4s ease}
+@keyframes fade{from{opacity:0}}
+.rv{transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.rv:not(.in){opacity:0;transform:translateY(40px) rotate(var(--r,0deg))}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv:not(.in){opacity:1;transform:none}.say .w{opacity:1}}
+</style>
+</head>
+<body>
+<header id="hdr">
+  <a class="logo" href="#home" aria-label="Michigan Media Conference home"><span data-cube></span><span><b>M2C</b><small>Michigan Media<br>Conference</small></span></a>
+  <nav class="main" id="nav" aria-label="Main">
+    <a href="#home">Home</a><a href="#about">About</a><a href="#team">Team</a><a href="#speakers">Speakers</a><a href="#recruitment">Recruitment</a><a href="#summit">2027 Summit</a><a href="#contact">Contact</a>
+  </nav>
+  <a class="btn pri" href="#interest">Join the interest list</a>
+  <button class="menu" id="menu" aria-expanded="false" aria-controls="nav" aria-label="Open menu">☰</button>
+</header>
+
+<main id="top">
+
+<!-- ================= HOME ================= -->
+<section class="view" data-view="home">
+  <div class="hero" id="hero">
+    <div class="stage-props" id="props" aria-hidden="true"></div>
+    <div class="headline" id="headline">
+      <div class="kicker" style="justify-content:center">Michigan Media Conference</div>
+      <h1><span class="w">Connect.</span> <em class="w">Explore.</em> <span class="w">Launch.</span></h1>
+      <p><b>Your launchpad into the media industry.</b> A one-day summit bringing U-M students together with media professionals, alumni, recruiters and campus organizations.</p>
+      <div class="row"><a class="btn pri" href="#summit">See the 2027 summit</a><a class="btn" href="#about">About M2C</a></div>
+    </div>
+    <div class="scrollcue" aria-hidden="true">Scroll<i></i></div>
+  </div>
+
+  <div class="marq" id="partnersHome" style="--dur:46s"></div>
+
+  <div class="say" id="say"><p>Media extends beyond traditional entertainment into <span class="pk">agencies, media buying, publishers, platforms, technology, data and strategy.</span></p></div>
+
+  <div class="issue" id="issue">
+    <div class="issue-pin">
+      <div class="issue-head"><b>The 2027 issue<span class="lg">: seven ways into media</span></b><span class="count" id="icount">01 / 07</span></div>
+      <div id="pages"></div>
+      <div class="issue-bar"></div>
+    </div>
+  </div>
+
+  <div class="band"><div class="wrap">
+    <div class="kicker">Inside M2C</div>
+    <h2>Pick up a section.</h2>
+    <div class="explore">
+      <a class="go rv" href="#about"><span class="n">About</span><p>Who we are, our mission and our vision.</p><span class="ar">Read more →</span></a>
+      <a class="go pk rv" href="#team"><span class="n">The board</span><p>Flip through the students who build M2C.</p><span class="ar">Meet the team →</span></a>
+      <a class="go rv" href="#summit"><span class="n">2027 Summit</span><p>The digital program: schedule, food, vendors and partners.</p><span class="ar">Open the program →</span></a>
+      <a class="go bk rv" href="#recruitment"><span class="n">Recruitment</span><p>Join M2C: timeline, application and interest list.</p><span class="ar">Get involved →</span></a>
+      <a class="go rv" href="#speakers"><span class="n">Speakers</span><p>The professionals and panelists you’ll meet.</p><span class="ar">See the lineup →</span></a>
+      <a class="go rv" href="#contact"><span class="n">Contact</span><p>Questions, speaking or partnering? Reach the team.</p><span class="ar">Get in touch →</span></a>
+    </div>
+  </div></div>
+  <div class="bands" aria-hidden="true"><div class="tilt"><div class="bandx pk" data-dir="-1"></div></div><div class="bandx ol" data-dir="1"></div></div>
+  <div class="tag" data-t="0"></div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="view" data-view="about" hidden>
+  <div class="phead" data-props="news,pola"><div class="masthead"><span>M2C · Vol. 01</span><b>About us</b><span>Est. 2026 · Ann Arbor</span></div>
+    <div class="wrap"><div class="txt"><div class="kicker">About us</div><h1>Media is bigger than you think.</h1>
+    <p class="lede">Founded in 2026, the Michigan Media Conference (M2C) was designed to give U-M students greater visibility into the many pathways within the media industry.</p></div></div><div class="props"></div></div>
+  <div class="band"><div class="wrap edit">
+    <div>
+      <p class="dropcap">Through a one-day summit, M2C brings together students, media professionals, alumni, and campus organizations through panels, networking, recruiter sessions, and career workshops. Conference programming spans areas such as tech in media, ad sales and data science, creative careers, broadcast/journalism, entertainment, influencer marketing, and early career pathways.</p>
+      <p>Throughout the school year, M2C members work on planning the conference while building resources and programming that strengthen the relationship between the media industry, and both the U-M Communication &amp; Media Department and students across majors interested in media careers.</p>
+    </div>
+    <div><p class="pull">Our goal is to show students that media extends beyond traditional entertainment into <b>agencies, media buying, publishers, platforms, technology, data, and strategy.</b></p></div>
+  </div>
+  <div class="wrap aims">
+    <article class="card rv"><div class="num">01</div><h3>Educate</h3><p>Educate students on the range of careers within media.</p></article>
+    <article class="card rv"><div class="num">02</div><h3>Build a talent pipeline</h3><p>Build a talent pipeline between U-M and the media industry.</p></article>
+    <article class="card rv"><div class="num">03</div><h3>Provide access</h3><p>Provide access to professionals, recruiters, and practical career resources.</p></article>
+  </div>
+  <div class="wrap spread" id="mission"><div class="bk">
+    <article class="m"><div class="kicker">Mission</div><h3>Connect students to the industry.</h3><p>Our mission is to <strong>connect U-M students</strong> across majors <strong>to the media and entertainment industry</strong> through greater career awareness, tangible resources, and meaningful peer and professional connections, while building the confidence and pathways students need to turn their interests into careers.</p><span class="letter" aria-hidden="true">M</span><span class="folio">M2C · Mission</span></article>
+    <article class="v"><div class="kicker">Vision</div><h3>Build a lasting bridge.</h3><p>We aspire to help <strong>build a lasting bridge between U-M Communication &amp; Media and the media industry</strong>, creating established partnerships with top media companies, strong recruiter relationships, and a clear pathway for more students to turn their Communication &amp; Media education into careers in media and entertainment.</p>
+      <div class="focus"><span>Tech in media</span><span>Ad sales &amp; data science</span><span>Creative careers</span><span>Broadcast &amp; journalism</span><span>Entertainment</span><span>Influencer marketing</span><span>Early career pathways</span></div><span class="letter" aria-hidden="true">V</span><span class="folio">M2C · Vision</span></article>
+  </div></div></div>
+  <div class="tag" data-t="1"></div>
+</section>
+
+<!-- ================= TEAM ================= -->
+<section class="view" data-view="team" hidden>
+  <div class="phead" data-props="mag,pass"><div class="masthead"><span>M2C · Vol. 01</span><b>The board issue</b><span>2026–27</span></div>
+    <div class="wrap"><div class="txt"><div class="kicker">Team</div><h1>The students behind M2C.</h1>
+    <p class="lede">Our founding e-board and chairs plan the summit all year. Flip through the issue, or click a name to connect on LinkedIn.</p></div></div><div class="props"></div></div>
+  <div class="marq dark serif" id="beenMarq" style="--dur:36s"></div>
+  <div class="band"><div class="wrap">
+    <div class="bookwrap">
+      <div class="book closed" id="book" tabindex="0" aria-label="The board issue. Use the arrow keys to turn pages."></div>
+      <div class="bookctl"><button type="button" id="prev" aria-label="Previous page">←</button><span id="pnum" aria-live="polite">Cover</span><button type="button" id="next" aria-label="Next page">→</button></div>
+      <div class="deck" id="deck" aria-label="The board issue, swipe to turn pages"></div>
+    </div>
+    <div id="teamList"></div>
+    <div class="xlink">Looking for who’s speaking at the summit? <a class="btn" href="#speakers">Meet the speakers →</a></div>
+  </div></div>
+  <div class="tag" data-t="2"></div>
+</section>
+
+<!-- ================= SPEAKERS ================= -->
+<section class="view" data-view="speakers" hidden>
+  <div class="phead" data-props="tv,tix"><div class="masthead"><span>M2C · Vol. 01</span><b>2027 Summit · Speakers</b><span>Lineup</span></div>
+    <div class="wrap"><div class="txt"><div class="kicker">2027 Summit · Speakers</div><h1>Who you’ll meet.</h1>
+    <p class="lede">The media professionals, panelists and recruiters joining us at the 2027 summit. Click a name to connect on LinkedIn.</p></div></div><div class="props"></div></div>
+  <div class="band"><div class="wrap">
+    <div id="spkWrap"></div>
+    <div class="xlink">Want to know who runs M2C? <a class="btn" href="#team">Meet the team →</a> <a class="btn" href="#summit">See the program →</a></div>
+  </div></div>
+  <div class="tag" data-t="3"></div>
+</section>
+
+<!-- ================= RECRUITMENT ================= -->
+<section class="view" data-view="recruitment" hidden>
+  <div class="phead" data-props="clap,pola"><div class="masthead"><span>M2C · Vol. 01</span><b>Recruitment</b><span>Now casting</span></div>
+    <div class="wrap"><div class="txt"><div class="kicker">Recruitment</div><h1>Help build the summit.</h1>
+    <p class="lede">M2C members spend the year planning the conference and building programming that connects students with the media industry. Every major is welcome.</p></div></div><div class="props"></div></div>
+  <div class="band"><div class="wrap">
+    <h2 style="margin-bottom:28px">Recruitment timeline</h2>
+    <div class="strip" id="steps"></div>
+    <div class="rec">
+      <div><h2 style="margin-bottom:18px">What to expect</h2><div class="expect" id="expect"></div></div>
+      <div class="signup" id="interest">
+        <h2>Join the interest list</h2>
+        <p>Be the first to hear when applications and info sessions open.</p>
+        <form class="f" id="form" novalidate>
+          <label>Full name<input name="name" required autocomplete="name"></label>
+          <label>U-M email<input name="email" type="email" required autocomplete="email" placeholder="uniqname@umich.edu"></label>
+          <div class="two">
+            <label>Year<select name="year" required><option value="">Choose</option><option>First-year</option><option>Sophomore</option><option>Junior</option><option>Senior</option><option>Graduate</option></select></label>
+            <label>Major<input name="major" autocomplete="off"></label>
+          </div>
+          <button class="btn pri" type="submit" style="margin-top:8px">Add me to the list</button>
+          <div class="note" id="note" aria-live="polite"></div>
+        </form>
+      </div>
+    </div>
+  </div></div>
+  <div class="tag" data-t="4"></div>
+</section>
+
+<!-- ================= SUMMIT ================= -->
+<section class="view" data-view="summit" hidden>
+  <div class="phead" data-props="tix,mag"><div class="masthead"><span>M2C · Vol. 01</span><b>The 2027 program</b><span>One day</span></div>
+    <div class="wrap"><div class="txt"><div class="kicker">2027 Summit</div><h1>One day. Every corner of media.</h1>
+    <p class="lede">Your digital program: the schedule, where to eat, and the partners who make it happen. Keep this page open during the summit.</p>
+    <div class="facts" id="facts"></div></div></div><div class="props"></div></div>
+  <div class="marq" id="partnersSummit" style="--dur:46s"></div>
+  <div class="band"><div class="wrap">
+    <div class="draft" id="draft" hidden>Draft program: times, rooms and speakers will be confirmed closer to the summit.</div>
+    <div class="tabbar">
+      <div class="tabs" role="tablist" aria-label="Summit program">
+        <button role="tab" id="t-program" aria-controls="p-program" aria-selected="true">Program</button>
+        <button role="tab" id="t-vendors" aria-controls="p-vendors" aria-selected="false" tabindex="-1">Food &amp; vendors</button>
+        <button role="tab" id="t-partners" aria-controls="p-partners" aria-selected="false" tabindex="-1">Event partners</button>
+      </div>
+      <a class="btn" href="#speakers">Speakers &amp; panelists →</a>
+    </div>
+    <div class="panel" role="tabpanel" id="p-program" aria-labelledby="t-program"><div class="filters" id="filters"></div><div id="sched"></div></div>
+    <div class="panel" role="tabpanel" id="p-vendors" aria-labelledby="t-vendors" hidden><div class="grid3" id="ven"></div></div>
+    <div class="panel" role="tabpanel" id="p-partners" aria-labelledby="t-partners" hidden><div class="grid3" id="par"></div></div>
+  </div></div>
+  <div class="tag" data-t="0"></div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="view" data-view="contact" hidden>
+  <div class="phead" data-props="phone,news"><div class="masthead"><span>M2C · Vol. 01</span><b>Contact us</b><span>Letters to the editor</span></div>
+    <div class="wrap"><div class="txt"><div class="kicker">Contact us</div><h1>Let’s talk media.</h1>
+    <p class="lede">Students, speakers, recruiters and partners: reach the M2C team by email.</p></div></div><div class="props"></div></div>
+  <div class="band"><div class="wrap contact">
+    <div><div class="kicker">Email the team</div><a class="email" id="mail"></a>
+      <div class="crow" id="crow"><button class="btn" id="copy" type="button">Copy email</button></div></div>
+    <div data-prop="pass"></div>
+  </div></div>
+  <div class="tag" data-t="2"></div>
+</section>
+</main>
+
+<footer>
+  <div class="fin">
+    <div><span data-cube data-inv></span>
+      <p class="big">Your launchpad into the <em>media industry.</em></p>
+      <p class="small">Michigan Media Conference · University of Michigan students · © 2026</p></div>
+    <nav aria-label="Footer"><a href="#home">Home</a><a href="#about">About Us</a><a href="#mission">Mission + Vision</a><a href="#team">Team</a><a href="#speakers">Speakers</a><a href="#recruitment">Recruitment</a><a href="#summit">2027 Summit</a><a href="#contact">Contact Us</a></nav>
+  </div>
+</footer>
+
+<script src="content.js"></script>
+<script>
+{
+const D=Object.assign({config:{},taglines:[],areas:[],team:[],whereWeveBeen:[],speakers:[],recruiters:[],timeline:[],expect:[],schedule:[],vendors:[],partners:[]},window.M2C||{});
+const C=D.config||{};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const url=u=>/^https?:\/\//i.test(u||'')?u:'';
+const link=(u,inner,cls='')=>url(u)?`<a ${cls?`class="${cls}" `:''}href="${esc(url(u))}" target="_blank" rel="noopener">${inner}</a>`:(cls?`<span class="${cls}">${inner}</span>`:inner);
+const pad=n=>String(n).padStart(2,'0');
+
+/* ---- M2C logo (brand cube from the board's Canva file) ----
+   cube(anim, opts): anim = letters snap in; opts.inv = white (for dark backgrounds); opts.pink = pink "2" accent */
+const cube=(anim,o={})=>`<span class="cube${anim?' anim':''}${o.inv?' inv':''}" role="img" aria-label="M2C logo">`+
+  `<img class="lm" src="brand/logo-m.png" alt="">`+
+  `<img class="l2${o.pink?' pk':''}" src="brand/logo-2${o.pink?'-pink':''}.png" alt="">`+
+  `<img class="lc" src="brand/logo-c.png" alt=""></span>`;
+$$('[data-cube]').forEach(el=>el.outerHTML=cube(true,{inv:el.hasAttribute('data-inv')}));
+$('#menu').addEventListener('click',()=>{const o=$('#hdr').classList.toggle('open');$('#menu').setAttribute('aria-expanded',o)});
+
+/* ---- media props: newspaper, magazine, film, polaroid, ticket, TV, clapperboard, phone, streaming, ad page, press pass ---- */
+const heart='<svg class="heart" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 5.3 3 1.7-1.8 3.2-3 5.3-3 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg>';
+const PROPS={
+  news:()=>`<div class="prop news shadow"><div class="mast">The Media Page</div><div class="dl"><span>Vol. 01</span><span>Ann Arbor</span><span>2027</span></div><div class="hl">Students meet the media industry</div><div class="cols"><div class="lines"></div><div style="display:grid;grid-template-rows:1fr auto;gap:.8em"><div class="pic ink"></div><div class="lines" style="height:4em"></div></div></div></div>`,
+  mag:(o={})=>`<div class="prop mag shadow${o.dark?' dark':''}"><div class="mast">M2C</div><div class="iss">Issue 01 · The careers issue</div><div class="fig"></div><div class="cl">${esc(o.line||'Your launchpad into media')}<span>${esc(o.sub||'Panels, recruiters & workshops')}</span></div><div class="bc"></div></div>`,
+  film:()=>`<div class="prop film shadow"><i></i><i></i><i></i><i></i></div>`,
+  pola:(o={})=>`<div class="prop pola shadow"><div class="pic"></div><p>${esc(o.cap||'summit day ’27')}</p></div>`,
+  tix:()=>`<div class="prop tix shadow"><div class="a"><small>Admit one · 2027</small><b>M2C Summit</b><small style="color:#aaa;margin-top:.6em">Panels · Recruiters · Workshops</small></div><div class="b">No. 0001</div></div>`,
+  tv:()=>`<div class="prop tv shadow"><div class="scr"><div class="lt"><b>Live</b><span>M2C · Media careers summit</span></div><div class="tk"><span>Tech in media · Ad sales &amp; data science · Creative careers · Broadcast &amp; journalism · Entertainment · Influencer marketing · Early career pathways</span></div></div></div>`,
+  clap:()=>`<div class="prop clap shadow"><div class="top"></div><div class="body"><b>M2C</b><span>Scene 01</span><span>Take 01</span><span>Roll 2027</span><span>Ann Arbor</span></div></div>`,
+  phone:()=>`<div class="prop phone shadow"><div class="scr"><div class="hd"><i></i>m2c.umich</div><div class="post pic"></div><div class="ac">${heart}<span>Liked by the media</span></div><div class="cap lines"></div></div></div>`,
+  stream:()=>`<div class="prop stream shadow"><div class="sh2"><span>Now streaming</span><b>Tech in media</b></div><div class="row"><i></i><i></i><i></i><i></i></div><div class="bar"></div></div>`,
+  ads:()=>`<div class="prop ads shadow"><span class="adtag">Advertisement</span><b>Your ad here</b><div class="chart"><i style="--h:30%"></i><i style="--h:48%"></i><i style="--h:40%"></i><i style="--h:66%"></i><i style="--h:90%"></i></div></div>`,
+  pass:()=>`<div class="prop pass shadow"><div class="p">Press</div><div class="ph">${cube(false)}</div><div class="nm"></div><div class="nm s"></div><div class="ft">M2C · 2027 Summit</div></div>`,
+  cover:()=>PROPS.mag({line:'Creative careers',sub:'Design, content & the big idea',dark:true}),
+  broadcast:()=>PROPS.tv(),film2:()=>PROPS.clap(),social:()=>PROPS.phone()
+};
+const prop=(k,o)=>(PROPS[k]||PROPS.mag)(o);
+$$('[data-prop]').forEach(el=>el.outerHTML=prop(el.dataset.prop));
+
+/* ---- home hero: props drift in and out of focus around the headline ---- */
+const HERO=[
+  {k:'mag',x:'3%',y:'23%',r:-9,d:.7,dl:.1},
+  {k:'news',x:'73%',y:'11%',r:7,d:1,dl:.25},
+  {k:'film',x:'-3%',y:'70%',r:5,d:.45,dl:.4,cls:'hide-sm'},
+  {k:'pola',x:'79%',y:'60%',r:-7,d:1.2,dl:.55},
+  {k:'tix',x:'21%',y:'78%',r:-4,d:.8,dl:.7,cls:'hide-sm'}];
+const propsEl=$('#props');
+propsEl.innerHTML=HERO.map(h=>prop(h.k)).join('');
+const heroProps=[...propsEl.children].map((el,i)=>{const h=HERO[i];el.style.left=h.x;el.style.top=h.y;el.style.setProperty('--rot',h.r+'deg');el.style.setProperty('--dl',h.dl+'s');if(h.cls)el.classList.add(h.cls);el.classList.add('p-'+h.k);return{el,...h}});
+let mx=0,my=0,tmx=0,tmy=0;
+$('#hero').addEventListener('pointermove',e=>{tmx=e.clientX/innerWidth-.5;tmy=e.clientY/innerHeight-.5});
+$('#hero').addEventListener('pointerleave',()=>{tmx=tmy=0});
+
+function heroStep(now){const H=$('#hero');if(!H.offsetParent)return;const s=clamp(scrollY,0,innerHeight*1.2),k=s/innerHeight;
+  mx+=(tmx-mx)*.06;my+=(tmy-my)*.06;
+  for(const p of heroProps){const side=parseFloat(p.x)>50?1:-1;
+    p.el.style.setProperty('--tx',(side*s*.22*p.d+mx*-26*p.d).toFixed(1)+'px');
+    p.el.style.setProperty('--ty',(-s*.55*p.d+my*-20*p.d).toFixed(1)+'px');
+    p.el.style.setProperty('--rot',(p.r+side*k*10*p.d).toFixed(2)+'deg');
+    p.el.style.setProperty('--blur',(k*3*p.d).toFixed(2)+'px')}
+  const hl=$('#headline');hl.style.setProperty('--hy',(s*.3).toFixed(1)+'px');H.style.setProperty('--ho',clamp(1-k*1.4,0,1).toFixed(3));hl.style.setProperty('--ho',clamp(1-k*1.4,0,1).toFixed(3));
+}
+
+/* ---- partner + "where we've been" strips ---- */
+function marquee(el,label,items,render){if(!el)return;if(!items.length){el.remove();return}
+  let list=[...items];while(list.length<10)list=list.concat(items);const row=list.map(render).join('');
+  el.innerHTML=`<div class="lbl">${esc(label)}</div><div class="win"><div class="track">${row}${row}</div></div>`}
+const partnerMk=p=>{const inner=p.logo?`<img src="${esc(p.logo)}" alt="${esc(p.name)}">`:esc(p.name);const cls=`mk${p.logo?' lg':''}${p.featured?' big':''}`;
+  return url(p.url)?`<a class="${cls}" href="${esc(url(p.url))}" target="_blank" rel="noopener">${inner}</a>`:`<span class="${cls}">${inner}</span>`};
+marquee($('#partnersHome'),'Our partners',D.partners,partnerMk);
+marquee($('#partnersSummit'),'Event partners',D.partners,partnerMk);
+marquee($('#beenMarq'),'Where we’ve been',D.whereWeveBeen,n=>{const o=typeof n==='string'?{name:n}:n||{};
+  return o.logo?`<span class="mk lg"><img src="${esc(o.logo)}" alt="${esc(o.name||'')}"${o.size?` data-k="${+o.size||1}"`:''}></span>`:`<span class="mk">${esc(o.name||'')}</span>`});
+/* logos come in all shapes: size each by its proportions so a square badge and a wide wordmark carry about the same weight */
+const fitLogo=img=>{const go=()=>{const r=img.naturalWidth/img.naturalHeight||1,k=(img.closest('.big')?1.3:1)*(+img.dataset.k||1);
+  img.style.height=Math.round(Math.max(22,Math.min(48,44/Math.pow(r,.45)))*k)+'px'};
+  img.complete&&img.naturalWidth?go():img.addEventListener('load',go,{once:true})};
+document.querySelectorAll('.mk img').forEach(fitLogo);
+
+/* ---- scroll text reveal ---- */
+const sayP=$('#say p');
+(function split(){const out=[];sayP.childNodes.forEach(n=>{const pk=n.nodeType===1;(n.textContent).split(/(\s+)/).forEach(w=>{out.push(/^\s+$/.test(w)?w:w?`<span class="w${pk?' pk':''}">${esc(w)}</span>`:'')})});sayP.innerHTML=out.join('')})();
+const sayW=[...sayP.querySelectorAll('.w')];
+function sayStep(){const r=$('#say').getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const t=clamp((innerHeight*.85-r.top)/(r.height*.75),0,1),n=Math.round(t*sayW.length);
+  sayW.forEach((w,i)=>w.classList.toggle('on',i<n))}
+
+/* ---- the 2027 issue: one magazine page per programming area, stacked as you scroll ---- */
+const AREAS=D.areas.length?D.areas:[{title:'Media careers',medium:'cover',label:'Publication',text:''}];
+const ART={stream:'stream',ads:'ads',cover:'cover',broadcast:'tv',film:'clap',social:'phone',pass:'pass'};
+const issue=$('#issue'),pagesEl=$('#pages');
+issue.style.setProperty('--n',AREAS.length);
+pagesEl.innerHTML=AREAS.map((a,i)=>`<article class="page"><div class="art">${prop(ART[a.medium]||'mag')}</div><div class="txt"><span class="no">${pad(i+1)}</span><h3>${esc(a.title)}</h3><p>${esc(a.text)}</p><div class="chips"><span class="chipx p">${esc(a.label||'Media')}</span><span class="chipx">2027</span></div></div></article>`).join('');
+const pages=[...pagesEl.children],ROT=[-3,2.4,-1.6,3,-2.6,1.8,-1.2];
+$('#icount').textContent=`01 / ${pad(pages.length)}`;
+issue.style.height=reduce?'auto':`${(pages.length-1)*85+130}vh`;
+if(reduce)issue.classList.add('static');
+let iT=0,iC=0;
+function issueTarget(){const r=issue.getBoundingClientRect(),span=issue.offsetHeight-innerHeight;iT=span>0?clamp(-r.top/span,0,1)*(pages.length-1+.3):0}
+function issueStep(){if(reduce||!issue.offsetParent)return;iC+=(iT-iC)*.14;if(Math.abs(iT-iC)<.0005)iC=iT;const n=pages.length;
+  pages.forEach((pg,i)=>{const k=i===0?1:clamp(iC-(i-1),0,1),e=ease(k),depth=clamp(iC-i,0,3);
+    const y=(1-e)*115,rot=ROT[i%ROT.length]*(depth>0?1:.4)+(1-e)*(i%2?14:-14),sc=1-depth*.035;
+    pg.style.transform=`translate3d(0,calc(${y.toFixed(2)}vh - ${(depth*18).toFixed(1)}px),0) rotate(${rot.toFixed(2)}deg) scale(${sc.toFixed(4)})`;
+    pg.style.zIndex=i+1;pg.style.filter=depth>0?`brightness(${(1-depth*.12).toFixed(3)})`:'';pg.style.visibility=k<=0&&i>0?'hidden':'visible'});
+  const cur=clamp(Math.floor(iC+.5),0,n-1);$('#icount').textContent=`${pad(cur+1)} / ${pad(n)}`;issue.style.setProperty('--ip',(iC/(n-1+.3)).toFixed(4))}
+
+/* ---- giant tagline bands ---- */
+const tl=D.taglines.length?D.taglines:['Your launchpad into the media industry.'];
+$$('.bandx').forEach((r,k)=>{const w=k?[...tl].reverse():tl;r.innerHTML=[...w,...w].map(t=>`<span>${esc(t.replace(/\.$/,''))}</span>`).join('')});
+const bands=$$('.bandx');let lastY=scrollY,vel=0;
+function bandStep(){vel*=.9;for(const r of bands){if(!r.offsetParent)continue;const seg=r.scrollWidth/2,dir=+r.dataset.dir;r._x=(r._x||0)+dir*.6+vel*.25*dir;const x=((r._x%seg)+seg)%seg;r.style.transform=`translateX(${(-x).toFixed(1)}px)`}}
+$$('.tag').forEach(el=>{el.innerHTML=`${cube(false)}<i></i><span>${esc(tl[(+el.dataset.t)%tl.length])}</span>`});
+const tagIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.6});$$('.tag').forEach(t=>tagIO.observe(t));
+
+/* ---- page headers: two media props each, drifting as you scroll ---- */
+$$('.phead').forEach(h=>{const ks=(h.dataset.props||'').split(',').filter(Boolean),box=h.querySelector('.props');
+  box.innerHTML=ks.map(k=>prop(k)).join('');[...box.children].forEach((el,i)=>{el.style.left=i?'44%':'0';el.style.top=i?'26%':'4%';el.style.setProperty('--rot',(i?7:-6)+'deg');el.dataset.d=i?.5:.25})});
+function pheadStep(){const v=views.find(x=>!x.hidden),h=v&&v.querySelector('.phead');if(!h)return;const s=Math.min(scrollY,800);
+  h.querySelectorAll('.props .prop').forEach(el=>el.style.setProperty('--py',(-s*el.dataset.d).toFixed(1)+'px'))}
+$$('.phead h1').forEach(h=>{const ws=h.textContent.trim().split(/\s+/);h.innerHTML=ws.map((w,i)=>`<span class="w" style="animation-delay:${i*.07}s">${esc(w)}</span>`).join(' ')});
+
+/* ---- mission + vision spread opens as it scrolls into view ---- */
+function spreadStep(){const s=$('.spread');if(!s||!s.offsetParent)return;const r=s.getBoundingClientRect();s.style.setProperty('--open',clamp((r.top-innerHeight*.25)/(innerHeight*.55),0,1).toFixed(3))}
+
+/* ---- TEAM: the board issue, a magazine you flip through ---- */
+const isPh=n=>!n||/^(add name|speaker to be announced)$/i.test(n);
+const noshot=`<div class="noshot">${cube(false)}<span>Headshot coming soon</span></div>`;
+const shot=p=>p.photo?`<img src="${esc(p.photo)}" alt="Headshot of ${esc(p.name)}" loading="lazy">`:noshot;
+const team=D.team.filter(p=>!isPh(p.name));
+const PAGES=[];
+PAGES.push({html:`<div class="pgi cover"><div class="mast">M2C</div><div class="iss"><span>The board issue</span><span>2026–27</span></div>${cube(false,{inv:true})}<div class="big">Meet the students building M2C<span>${team.length} board members inside</span></div><div class="bc"></div><div class="hint">Swipe →</div></div>`});
+PAGES.push({toc:true});
+const GP=(D.groupPhotos||[]).filter(g=>g&&g.photo);
+const photoPage=g=>({html:`<div class="pgi photo"><img src="${esc(g.photo)}" alt="${esc(g.caption||'The M2C board')}" loading="lazy"><div class="cap">${g.kicker?`<span class="k">${esc(g.kicker)}</span>`:''}${g.caption?`<p>${esc(g.caption)}</p>`:''}</div></div>`});
+if(GP[0])PAGES.push(photoPage(GP[0]));
+team.forEach(p=>PAGES.push({p}));
+GP.slice(1).forEach(g=>PAGES.push(photoPage(g)));
+if(PAGES.length%2===0)PAGES.push({html:`<div class="pgi blank">More of the team, coming soon.</div>`});
+PAGES.push({html:`<div class="pgi backc">${cube(false,{inv:true})}<p>Your launchpad into the <em>media industry.</em></p></div>`});
+const pageHTML=(pg,n)=>{if(pg.html)return pg.html;
+  if(pg.toc){let g='',rows='';PAGES.forEach((q,i)=>{if(!q.p)return;if(q.p.group!==g){g=q.p.group;rows+=`<li><span class="g">${esc(g)}</span></li>`}
+      rows+=`<li><button type="button" data-go="${i}">${esc(q.p.name)}<small>${esc(q.p.role)} · p.${i+1}</small></button></li>`});
+    return`<div class="pgi toc"><div class="folio"><span>Contents</span><span>p.${n+1}</span></div><h4>In this issue</h4><ol>${rows}</ol></div>`}
+  const p=pg.p;return`<div class="pgi member"><div class="folio"><span>M2C · The board issue</span><span>p.${n+1}</span></div><div class="shot">${shot(p)}</div>
+    <div class="grp">${esc(p.group)}</div><h4>${esc(p.name)}</h4><div class="rl">${esc(p.role)}</div>${url(p.linkedin)?`<a class="li" href="${esc(url(p.linkedin))}" target="_blank" rel="noopener">Connect on LinkedIn ↗</a>`:''}</div>`};
+const book=$('#book'),LEAVES=Math.ceil(PAGES.length/2);
+book.innerHTML=Array.from({length:LEAVES},(_,k)=>`<div class="leaf" data-k="${k}" style="z-index:${LEAVES-k}"><div class="pg front">${pageHTML(PAGES[2*k],2*k)}</div><div class="pg back">${PAGES[2*k+1]?pageHTML(PAGES[2*k+1],2*k+1):''}</div></div>`).join('');
+$('#deck').innerHTML=PAGES.map((pg,i)=>`<div class="pg">${pageHTML(pg,i)}</div>`).join('');
+const leaves=[...book.children];let flipped=0;
+function setBook(n){n=clamp(n,0,LEAVES);if(n===flipped)return;const dir=n>flipped?1:-1;
+  leaves.forEach((l,k)=>{const f=k<n;if(l.classList.contains('flipped')!==f){l.style.zIndex=200+(dir>0?k:LEAVES-k);l.classList.toggle('flipped',f);setTimeout(()=>{l.style.zIndex=f?k+1:LEAVES-k},1000)}});
+  flipped=n;book.classList.toggle('closed',n===0);book.classList.toggle('end',n===LEAVES);
+  $('#prev').disabled=n===0;$('#next').disabled=n===LEAVES;
+  $('#pnum').textContent=n===0?'Cover':n===LEAVES?'Back cover':`Pages ${2*n} – ${2*n+1} of ${PAGES.length}`}
+$('#prev').disabled=true;
+$('#next').addEventListener('click',()=>setBook(flipped+1));$('#prev').addEventListener('click',()=>setBook(flipped-1));
+book.addEventListener('click',e=>{if(e.target.closest('a'))return;const go=e.target.closest('[data-go]');if(go){setBook(Math.ceil(+go.dataset.go/2));return}
+  const l=e.target.closest('.leaf');if(!l)return;const k=+l.dataset.k;setBook(l.classList.contains('flipped')?k:k+1)});
+book.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();setBook(flipped+1)}if(e.key==='ArrowLeft'){e.preventDefault();setBook(flipped-1)}});
+$('#deck').addEventListener('click',e=>{const go=e.target.closest('[data-go]');if(!go)return;const pg=$('#deck').children[+go.dataset.go];pg&&pg.scrollIntoView({behavior:reduce?'auto':'smooth',inline:'center',block:'nearest'})});
+
+/* quick-scan grid below the magazine */
+const personCard=(p,extra='')=>{const nm=`${esc(p.name)}${url(p.linkedin)?' <span class="inb" aria-label="LinkedIn">in</span>':''}`;
+  return`<div class="person rv"><div class="av">${shot(p)}</div>${extra}${link(p.linkedin,nm,'nm')}<div class="rl">${esc(p.role&&!p.company?p.role:[p.title,p.company].filter(Boolean).join(', '))}</div></div>`};
+const groups=[...new Set(team.map(p=>p.group||'Team'))];
+$('#teamList').innerHTML=groups.map(g=>{const ps=team.filter(p=>(p.group||'Team')===g);
+  return`<div class="group"><h2>${esc(g)} <small>${ps.length} ${ps.length===1?'member':'members'}</small></h2><div class="people">${ps.map(p=>personCard(p)).join('')}</div></div>`}).join('');
+
+/* ---- SPEAKERS ---- */
+const spkReal=D.speakers.filter(s=>!isPh(s.name));
+$('#spkWrap').innerHTML=(spkReal.length?`<div class="people">${spkReal.map(s=>personCard({...s,role:''},`<span class="badge">${esc(s.role||'Speaker')}</span>`)).join('')}</div>`
+  :`<div class="soon"><div><div class="kicker">Lineup coming soon</div><h2>Speakers and panelists will be announced once everyone is confirmed.</h2><p>Each name will link to their LinkedIn, and every session will show up in the 2027 program.</p></div>${prop('tv')}</div>`)
+  +(D.recruiters.length?`<div class="group"><h2>Companies recruiting</h2><div class="grid3">${D.recruiters.map(r=>{const inner=`<div class="t">${esc(r.note||'Recruiting')}</div><h3>${esc(r.company)}</h3>`;
+    return url(r.url)?`<a class="tile" href="${esc(url(r.url))}" target="_blank" rel="noopener">${inner}</a>`:`<div class="tile">${inner}</div>`}).join('')}</div></div>`:'');
+
+/* ---- RECRUITMENT: frames on a film strip light up in order ---- */
+const steps=$('#steps');
+steps.innerHTML=D.timeline.map((s,i)=>`<article class="frame"><span class="fn">${pad(i+1)}</span><div class="when">${esc(s.when)}</div><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></article>`).join('');
+const frames=[...steps.children];
+function stripStep(){if(!steps.offsetParent)return;const r=steps.getBoundingClientRect(),q=clamp((innerHeight*.85-r.top)/(innerHeight*.5),0,1);frames.forEach((f,i)=>f.classList.toggle('on',reduce||q>=i/Math.max(1,frames.length)))}
+$('#expect').innerHTML=D.expect.map((x,i)=>`<div class="rv"><b>${i+1}</b><span><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p></span></div>`).join('');
+$('#form').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,note=$('#note');
+  if(!f.checkValidity()){note.textContent='Please add your name, a valid email and your year.';f.reportValidity();return}
+  if(!url(C.interestFormEndpoint)){note.textContent='Sign-ups aren’t connected yet. Add a form endpoint in content.js to start collecting them.';return}
+  note.textContent='Sending…';
+  try{const r=await fetch(C.interestFormEndpoint,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}});
+    if(!r.ok)throw 0;note.textContent='You’re on the list! We’ll email you when applications open.';f.reset()}
+  catch(_){note.textContent='Something went wrong sending that. Please try again, or email us instead.'}});
+
+/* ---- SUMMIT program ---- */
+const today=(()=>{const d=new Date();return`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`})();
+const fmtDate=s=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(s||''))return'To be announced';const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'})};
+const fmtT=t=>{const[h,m]=(t||'0:0').split(':').map(Number);return`${(h%12)||12}:${pad(m)} ${h<12?'a.m.':'p.m.'}`};
+const mins=t=>{const[h,m]=(t||'0:0').split(':').map(Number);return h*60+m};
+$('#facts').innerHTML=`<span>Date <b>${esc(fmtDate(C.summitDate))}</b></span><span>Where <b>${esc(C.summitPlace||'To be announced')}</b></span><span>Panels · Recruiters · Workshops · Networking</span>`;
+$('#draft').hidden=!C.programDraft||!D.schedule.length;
+const tba=(kick,head,sub,p)=>`<div class="soon"><div><div class="kicker">${kick}</div><h2>${head}</h2><p>${sub}</p></div>${prop(p)}</div>`;
+if(!D.schedule.length)$('#filters').style.display='none';
+const spk=Object.fromEntries(D.speakers.map(s=>[s.id,s]));
+const tracks=['All',...new Set(D.schedule.map(s=>s.track).filter(Boolean))];let track='All';
+$('#filters').innerHTML=tracks.map(t=>`<button type="button" aria-pressed="${t==='All'}" data-tr="${esc(t)}">${esc(t)}</button>`).join('');
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;track=b.dataset.tr;$$('#filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderSched()});
+function renderSched(){if(!D.schedule.length){$('#sched').innerHTML=tba('To be announced','The 2027 program is on its way.','Panels, recruiter sessions, workshops and times will be posted here once they’re confirmed.','tix');return}
+  const isDay=C.summitDate===today,n=new Date(),now=n.getHours()*60+n.getMinutes();
+  const list=D.schedule.filter(s=>track==='All'||s.track===track);const slots=[...new Set(list.map(s=>s.start))];
+  $('#sched').innerHTML=slots.length?slots.map(st=>{const ss=list.filter(s=>s.start===st);
+    return`<div class="slot"><time>${esc(fmtT(st))}<small>to ${esc(fmtT(ss[0].end))}</small></time><div class="sessions">${ss.map(s=>{
+      const live=isDay&&now>=mins(s.start)&&now<mins(s.end);const who=(s.speakers||[]).map(id=>spk[id]).filter(Boolean);
+      return`<article class="sess${live?' now':''}">${live?'<span class="live">Happening now</span>':''}<span class="tr">${esc(s.track)}</span><h3>${esc(s.title)}</h3>
+        <div class="meta">${esc(s.room||'')}${who.length?' · '+who.map(p=>link(p.linkedin,esc(p.name))).join(', '):''}</div></article>`}).join('')}</div></div>`}).join(''):'<p class="empty">No sessions in this track yet.</p>'}
+renderSched();setInterval(renderSched,60000);
+$('#ven').innerHTML=D.vendors.length?D.vendors.map(v=>{const inner=`<div class="t">${esc(v.type)}</div><h3>${esc(v.name)}</h3><p>${esc(v.note)}</p>`;
+  return url(v.url)?`<a class="tile" href="${esc(url(v.url))}" target="_blank" rel="noopener">${inner}</a>`:`<div class="tile">${inner}</div>`}).join(''):tba('To be announced','Food and vendors are coming soon.','Where to eat and who’ll be there will be posted closer to the summit.','pola');
+$('#par').innerHTML=D.partners.length?[...D.partners].sort((a,b)=>(b.featured?1:0)-(a.featured?1:0)).map(p=>{const inner=`${p.logo?`<img src="${esc(p.logo)}" alt="">`:''}<div class="t">${p.featured?'Lead partner':'Event partner'}</div><h3>${esc(p.name)}</h3><p>${url(p.url)?'Visit partner ↗':''}</p>`;
+  const cls=`tile${p.featured?' feat':''}`;return url(p.url)?`<a class="${cls}" href="${esc(url(p.url))}" target="_blank" rel="noopener">${inner}</a>`:`<div class="${cls}">${inner}</div>`}).join(''):'<p class="empty">Partners will be announced soon.</p>';
+const tabs=$$('[role=tab]');
+function pick(t,focus){tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;$('#'+x.getAttribute('aria-controls')).hidden=!on});if(focus)t.focus()}
+tabs.forEach((t,i)=>{t.addEventListener('click',()=>pick(t));t.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();pick(tabs[(i+d+tabs.length)%tabs.length],true)}})});
+
+/* ---- CONTACT ---- */
+const mail=$('#mail');mail.textContent=C.email||'';mail.href='mailto:'+(C.email||'');
+const socials=[['Instagram',C.instagram],['LinkedIn',C.linkedin]].filter(s=>url(s[1]));
+$('#crow').insertAdjacentHTML('beforeend',socials.map(([n,u])=>`<a class="btn" href="${esc(url(u))}" target="_blank" rel="noopener">${n}</a>`).join('')+`<a class="btn pri" href="mailto:${esc(C.email||'')}">Email us</a>`);
+$('#copy').addEventListener('click',async()=>{const b=$('#copy');try{await navigator.clipboard.writeText(C.email||'');b.textContent='Copied'}catch(_){b.textContent='Select the address to copy'}setTimeout(()=>b.textContent='Copy email',2200)});
+
+/* ---- cards rise in as they scroll into view ---- */
+const rvIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rvIO.unobserve(e.target)}}),{threshold:.12});
+function armReveal(){if(reduce)return;const v=views.find(x=>!x.hidden);let i=0;v.querySelectorAll('.rv:not(.in)').forEach(el=>{el.style.transitionDelay=(i++%4)*90+'ms';rvIO.observe(el)})}
+
+/* ---- tabs (hash routing) ---- */
+const views=$$('.view'),names=views.map(v=>v.dataset.view);
+const titles={home:'Michigan Media Conference',about:'About · M2C',team:'Team · M2C',speakers:'Speakers · M2C',recruitment:'Recruitment · M2C',summit:'2027 Summit · M2C',contact:'Contact · M2C'};
+function route(){const h=decodeURIComponent(location.hash.slice(1));let v=names.includes(h)?h:null,target=null;
+  if(!v&&h){target=document.getElementById(h);v=target?.closest('.view')?.dataset.view||null}
+  v=v||'home';
+  views.forEach(x=>x.hidden=x.dataset.view!==v);
+  $$('nav.main a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  document.title=titles[v]||titles.home;
+  $('#hdr').classList.remove('open');$('#menu').setAttribute('aria-expanded',false);
+  requestAnimationFrame(()=>{if(target)target.scrollIntoView();else scrollTo(0,0);lastY=scrollY;armReveal();onScroll()})}
+addEventListener('hashchange',route);
+
+/* ---- one loop for all the motion ---- */
+function onScroll(){const dy=scrollY-lastY;lastY=scrollY;if(Math.abs(dy)<400)vel=clamp(vel+dy,-80,80);issueTarget();sayStep();stripStep();spreadStep();pheadStep()}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);
+function frame(now){heroStep(now);issueStep();bandStep();requestAnimationFrame(frame)}
+route();
+if(reduce){issueStep();sayW.forEach(w=>w.classList.add('on'))}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
