@@ -9,11 +9,11 @@
    ===================================================================== */
 window.M2C = {
   config: {
-    email: 'add-your-email@umich.edu',            // PLACEHOLDER: contact email
+    email: 'michiganmediaconference@gmail.com',   // contact email; also receives interest-list sign-ups
     instagram: '',                                // optional: full URL
     linkedin: '',                                 // optional: org LinkedIn URL
     // Interest-list form: paste a form endpoint (e.g. Formspree) to collect sign-ups.
-    // Left blank, the form tells people it isn't connected yet.
+    // Left blank, the form opens a filled-in email to the address above for the person to send.
     interestFormEndpoint: '',
     summitDate: '',                               // 'YYYY-MM-DD' — turns on the live "Happening now" marker
     summitPlace: 'Location to be announced',      // PLACEHOLDER
@@ -21,11 +21,8 @@ window.M2C = {
   },
 
   taglines: [
-    'Your launchpad into the media industry.',
-    'The media industry is exciting. We’re your starting point to it.',
-    'Let’s turn on the media channel, together.',
-    'Bringing media industry leaders. Building media industry leaders.',
-    'Connecting media leaders and the leaders and the best.'
+    'Bringing media leaders. Building media leaders.',
+    'Connecting media leaders with the leaders and best.'
   ],
 
   // HOME — the summit's programming areas (from the brand doc), one magazine page each.
