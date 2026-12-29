@@ -52,7 +52,8 @@ window.M2C = {
     { group: 'Chairs', name: 'Justin Chen', role: 'Finance Chair', linkedin: 'https://www.linkedin.com/in/justin-chenn/', photo: 'photos/justin-chen.jpg' },
     { group: 'Chairs', name: 'Caleb King', role: 'Partnerships Chair', linkedin: 'https://www.linkedin.com/in/caleb-king-936b03321/', photo: 'photos/caleb-king.jpg' },
     { group: 'Chairs', name: 'Lila Allen', role: 'Partnerships Chair', linkedin: 'https://www.linkedin.com/in/lila-allen-/', photo: 'photos/lila-allen.jpg' },
-    { group: 'Chairs', name: 'Caroline Kegg', role: 'Design Chair', linkedin: 'https://www.linkedin.com/in/caroline-kegg-948710361/', photo: 'photos/caroline-kegg.jpg' }
+    { group: 'Chairs', name: 'Caroline Kegg', role: 'Design Chair', linkedin: 'https://www.linkedin.com/in/caroline-kegg-948710361/', photo: 'photos/caroline-kegg.jpg' },
+    { group: 'Chairs', name: 'Vera Lin', role: 'Event Planning Chair', linkedin: 'https://www.linkedin.com/in/vera--lin?utm_source=share_via&utm_content=profile&utm_medium=member_ios', photo: 'photos/vera-lin.jpg' }
   ],
 
   // TEAM tab — full-page group photos in the board magazine.
