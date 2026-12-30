@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Michigan Media Conference</title>
 <meta name="description" content="Michigan Media Conference (M2C): Bringing media leaders. Building media leaders.">
+<link rel="icon" type="image/png" href="brand/favicon.png">
+<link rel="apple-touch-icon" href="brand/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wdth,wght@62..125,400..800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
@@ -63,6 +65,8 @@ nav.main a[aria-current=page]::after{content:"";position:absolute;left:50%;botto
 @media(max-width:1120px){.menu{display:block}header>.btn{display:none}
   nav.main{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;padding:8px max(5vw,16px) 18px;background:var(--bg);border-bottom:1.5px solid var(--ink)}
   header.open nav.main{display:flex}nav.main a{padding:12px 0;font-size:18px}nav.main a[aria-current=page]::after{left:-14px;top:50%;bottom:auto;margin:-3px 0 0}}
+body.view-all .view + .view{border-top:3px solid var(--ink);margin-top:48px}
+nav.main a.all-btn{color:var(--pinkd);font-weight:800}
 
 /* ================= media props (all sized in em: set --fs to scale) ================= */
 .prop{font-size:var(--fs,10px);position:relative;flex:none}
@@ -481,7 +485,7 @@ footer{margin-top:clamp(64px,8vw,110px);background:#000;color:#fff}
 <header id="hdr">
   <a class="logo" href="#home" aria-label="Michigan Media Conference home"><span data-cube></span><span><b>M2C</b><small>Michigan Media<br>Conference</small></span></a>
   <nav class="main" id="nav" aria-label="Main">
-    <a href="#home">Home</a><a href="#about">About</a><a href="#team">Team</a><a href="#speakers">Speakers</a><a href="#recruitment">Recruitment</a><a href="#summit">2027 Summit</a><a href="#contact">Contact</a>
+    <a href="#home">Home</a><a href="#about">About</a><a href="#team">Team</a><a href="#speakers">Speakers</a><a href="#recruitment">Recruitment</a><a href="#summit">2027 Summit</a><a href="#contact">Contact</a><a href="#all" class="all-btn">View All</a>
   </nav>
   <a class="btn pri" href="#interest">Join the interest list</a>
   <button class="menu" id="menu" aria-expanded="false" aria-controls="nav" aria-label="Open menu">☰</button>
@@ -661,7 +665,100 @@ footer{margin-top:clamp(64px,8vw,110px);background:#000;color:#fff}
   </div>
 </footer>
 
-<script src="content.js"></script>
+<script>
+/* =====================================================================
+   M2C website content — integrated inline from content.js
+   ===================================================================== */
+window.M2C = {
+  config: {
+    email: 'michiganmediaconference@gmail.com',   // contact email; also receives interest-list sign-ups
+    instagram: '',                                // optional: full URL
+    linkedin: '',                                 // optional: org LinkedIn URL
+    interestFormEndpoint: '',
+    summitDate: '',                               // 'YYYY-MM-DD' — turns on the live "Happening now" marker
+    summitPlace: 'Location to be announced',      // PLACEHOLDER
+    programDraft: true                            // shows the "draft program" notice until you set false
+  },
+
+  taglines: [
+    'Bringing media leaders. Building media leaders.',
+    'Connecting media leaders with the leaders and best.'
+  ],
+
+  areas: [
+    { title: 'Tech in media', medium: 'stream', label: 'Platforms', text: 'Streaming, platforms and the products that carry media to audiences.' },
+    { title: 'Ad sales & data science', medium: 'ads', label: 'Advertising', text: 'How media gets paid for: selling, buying and measuring attention.' },
+    { title: 'Creative careers', medium: 'cover', label: 'Publication', text: 'Design, content and the ideas behind every campaign and cover.' },
+    { title: 'Broadcast & journalism', medium: 'broadcast', label: 'Broadcast', text: 'News, sports and live TV, from the newsroom to the control room.' },
+    { title: 'Entertainment', medium: 'film', label: 'Film & TV', text: 'Film, television, music and the studios that make them.' },
+    { title: 'Influencer marketing', medium: 'social', label: 'Social media', text: 'Creators, brands and the partnerships between them.' },
+    { title: 'Early career pathways', medium: 'pass', label: 'Careers', text: 'Internships, programs and how students land the first role.' }
+  ],
+
+  team: [
+    { group: 'Executive board', name: 'Rhiju Chakraborty', role: 'President', linkedin: 'https://www.linkedin.com/in/rhiju-chakraborty', photo: 'photos/rhiju-chakraborty.jpg' },
+    { group: 'Executive board', name: 'Thomas Fletcher', role: 'VP, Finance', linkedin: 'https://www.linkedin.com/in/thomasfletch/', photo: 'photos/thomas-fletcher.jpg' },
+    { group: 'Executive board', name: 'Sadie-Grace Richardson', role: 'VP, Internal', linkedin: 'https://www.linkedin.com/in/sadie-grace-richardson/', photo: 'photos/sadie-grace-richardson.jpg' },
+    { group: 'Executive board', name: 'Annabelle Ye', role: 'VP, Design', linkedin: 'https://www.linkedin.com/in/annabelleye/', photo: 'photos/annabelle-ye.jpg' },
+    { group: 'Executive board', name: 'Mackenzie Rooney', role: 'VP, Marketing', linkedin: 'https://www.linkedin.com/in/mackenzie-rooney-umich/', photo: 'photos/mackenzie-rooney.jpg' },
+    { group: 'Executive board', name: 'Samantha Liu', role: 'VP, Partnerships', linkedin: 'https://www.linkedin.com/in/samanthamliu/', photo: 'photos/samantha-liu.jpg' },
+    { group: 'Executive board', name: 'Jacqueline Thorez', role: 'VP, Partnerships', linkedin: 'https://www.linkedin.com/in/jacquelinethorez/', photo: 'photos/jacqueline-thorez.jpg' },
+    { group: 'Executive board', name: 'Ella Gurfein', role: 'VP, Merchandising', linkedin: 'https://www.linkedin.com/in/ella-gurfein-228442275/', photo: 'photos/ella-gurfein.jpg' },
+    { group: 'Executive board', name: 'Priscilla Xu', role: 'VP, Event Planning', linkedin: 'https://www.linkedin.com/in/priscillaxu1/', photo: 'photos/priscilla-xu.jpg' },
+    { group: 'Chairs', name: 'Justin Chen', role: 'Finance Chair', linkedin: 'https://www.linkedin.com/in/justin-chenn/', photo: 'photos/justin-chen.jpg' },
+    { group: 'Chairs', name: 'Caleb King', role: 'Partnerships Chair', linkedin: 'https://www.linkedin.com/in/caleb-king-936b03321/', photo: 'photos/caleb-king.jpg' },
+    { group: 'Chairs', name: 'Lila Allen', role: 'Partnerships Chair', linkedin: 'https://www.linkedin.com/in/lila-allen-/', photo: 'photos/lila-allen.jpg' },
+    { group: 'Chairs', name: 'Caroline Kegg', role: 'Design Chair', linkedin: 'https://www.linkedin.com/in/caroline-kegg-948710361/', photo: 'photos/caroline-kegg.jpg' },
+    { group: 'Chairs', name: 'Vera Lin', role: 'Event Planning Chair', linkedin: 'https://www.linkedin.com/in/vera--lin?utm_source=share_via&utm_content=profile&utm_medium=member_ios', photo: 'photos/vera-lin.jpg' }
+  ],
+
+  groupPhotos: [
+    { photo: 'photos/group-board.jpg', kicker: 'The board', caption: 'The founding M2C board, 2026–27.' },
+    { photo: 'photos/group-signs.jpg', kicker: 'See you there', caption: 'Next stop: the 2027 summit.' }
+  ],
+
+  whereWeveBeen: [
+    { name: 'NBCUniversal', logo: 'logos/featured/nbcuniversal.svg' },
+    { name: 'Publicis Groupe', logo: 'logos/featured/publicis.svg', size: 1.35 },
+    { name: 'FOX Entertainment', logo: 'logos/featured/fox-entertainment.svg' },
+    { name: 'Spark Foundry', logo: 'logos/featured/spark-foundry.svg' },
+    { name: 'DIRECTV', logo: 'logos/featured/directv.svg' },
+    { name: 'Warner Bros. Discovery', logo: 'logos/featured/warner-bros-discovery.svg' }
+  ],
+
+  speakers: [],
+
+  recruiters: [],
+
+  timeline: [
+    { when: 'Date TBA', title: 'Interest list opens', text: 'Add your name to hear first when applications open.' },
+    { when: 'Date TBA', title: 'Info sessions', text: 'Meet the board, hear how the summit comes together, and ask anything.' },
+    { when: 'Date TBA', title: 'Applications open', text: 'Submit a short application. Every major is welcome.' },
+    { when: 'Date TBA', title: 'Interviews', text: 'A relaxed conversation with members of the board.' },
+    { when: 'Date TBA', title: 'Welcome to M2C', text: 'Decisions go out and new members join a committee.' }
+  ],
+
+  expect: [
+    { title: 'Application form', text: 'Your name, year, major, and which parts of the summit you’d like to help build.' },
+    { title: 'Résumé', text: 'A one-page résumé. No media experience required: show us what you’re curious about.' },
+    { title: 'Short answers', text: 'Two or three short questions about why media interests you and what you’d bring.' },
+    { title: 'Interview', text: 'A short, conversational chat with the board. Come as you are.' }
+  ],
+
+  schedule: [],
+
+  vendors: [],
+
+  partners: [
+    { name: 'University of Michigan Communication & Media', url: 'https://lsa.umich.edu/comm', logo: 'logos/umich-comm-media.png', featured: true },
+    { name: 'WOLV-TV', url: 'https://www.wolvtv.org', logo: 'logos/wolv-tv.png' },
+    { name: 'M-agination', url: 'https://www.m-aginationfilms.com', logo: 'logos/m-agination.png' },
+    { name: 'Michigan Advertising & Marketing', url: 'https://umichmam.org', logo: 'logos/mam.png' },
+    { name: 'The Michigan Daily', url: 'https://www.michigandaily.com', logo: 'logos/michigan-daily.png' },
+    { name: 'Kappa Theta Pi (KTP)', url: 'https://www.ktpmichigan.com', logo: 'logos/ktp.png' }
+  ]
+};
+</script>
 <script>
 {
 const D=Object.assign({config:{},taglines:[],areas:[],team:[],whereWeveBeen:[],speakers:[],recruiters:[],timeline:[],expect:[],schedule:[],vendors:[],partners:[]},window.M2C||{});
@@ -894,19 +991,43 @@ $('#copy').addEventListener('click',async()=>{const b=$('#copy');try{await navig
 
 /* ---- cards rise in as they scroll into view ---- */
 const rvIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rvIO.unobserve(e.target)}}),{threshold:.12});
-function armReveal(){if(reduce)return;const v=views.find(x=>!x.hidden);let i=0;v.querySelectorAll('.rv:not(.in)').forEach(el=>{el.style.transitionDelay=(i++%4)*90+'ms';rvIO.observe(el)})}
+function armReveal(){if(reduce)return;const vList=document.body.classList.contains('view-all')?views:[views.find(x=>!x.hidden)].filter(Boolean);
+  let i=0;vList.forEach(v=>v.querySelectorAll('.rv:not(.in)').forEach(el=>{el.style.transitionDelay=(i++%4)*90+'ms';rvIO.observe(el)}))}
 
-/* ---- tabs (hash routing) ---- */
+/* ---- tabs (hash routing + View All toggle) ---- */
 const views=$$('.view'),names=views.map(v=>v.dataset.view);
-const titles={home:'Michigan Media Conference',about:'About · M2C',team:'Team · M2C',speakers:'Speakers · M2C',recruitment:'Recruitment · M2C',summit:'2027 Summit · M2C',contact:'Contact · M2C'};
-function route(){const h=decodeURIComponent(location.hash.slice(1));let v=names.includes(h)?h:null,target=null;
+const titles={home:'Michigan Media Conference',about:'About · M2C',team:'Team · M2C',speakers:'Speakers · M2C',recruitment:'Recruitment · M2C',summit:'2027 Summit · M2C',contact:'Contact · M2C',all:'All Sections · M2C'};
+function navigateTo(hash){
+  const h=decodeURIComponent(String(hash||'').replace(/^#/,''));
+  if(h==='all'){
+    document.body.classList.add('view-all');
+    views.forEach(x=>x.hidden=false);
+    $$('nav.main a').forEach(a=>{if(a.getAttribute('href')==='#all')a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+    document.title=titles.all;
+    $('#hdr').classList.remove('open');$('#menu').setAttribute('aria-expanded',false);
+    requestAnimationFrame(()=>{scrollTo(0,0);lastY=scrollY;armReveal();onScroll()});
+    return;
+  }
+  document.body.classList.remove('view-all');
+  let v=names.includes(h)?h:null,target=null;
   if(!v&&h){target=document.getElementById(h);v=target?.closest('.view')?.dataset.view||null}
   v=v||'home';
   views.forEach(x=>x.hidden=x.dataset.view!==v);
   $$('nav.main a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   document.title=titles[v]||titles.home;
   $('#hdr').classList.remove('open');$('#menu').setAttribute('aria-expanded',false);
-  requestAnimationFrame(()=>{if(target)target.scrollIntoView();else scrollTo(0,0);lastY=scrollY;armReveal();onScroll()})}
+  requestAnimationFrame(()=>{if(target)target.scrollIntoView();else scrollTo(0,0);lastY=scrollY;armReveal();onScroll()});
+}
+function route(){navigateTo(location.hash)}
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="#"]');
+  if(!a)return;
+  const href=a.getAttribute('href');
+  if(!href||href==='#')return;
+  e.preventDefault();
+  navigateTo(href);
+  try{location.hash=href}catch(_){}
+});
 addEventListener('hashchange',route);
 
 /* ---- one loop for all the motion ---- */
