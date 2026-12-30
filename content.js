@@ -114,7 +114,6 @@ window.M2C = {
     { name: 'WOLV-TV', url: 'https://www.wolvtv.org', logo: 'logos/wolv-tv.png' },
     { name: 'M-agination', url: 'https://www.m-aginationfilms.com', logo: 'logos/m-agination.png' },
     { name: 'Michigan Advertising & Marketing', url: 'https://umichmam.org', logo: 'logos/mam.png' },
-    { name: 'The Michigan Daily', url: 'https://www.michigandaily.com', logo: 'logos/michigan-daily.png' },
     { name: 'Kappa Theta Pi (KTP)', url: 'https://www.ktpmichigan.com', logo: 'logos/ktp.png' }
   ]
 };
