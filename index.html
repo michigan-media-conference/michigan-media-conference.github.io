@@ -5,8 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Michigan Media Conference</title>
 <meta name="description" content="Michigan Media Conference (M2C): Bringing media leaders. Building media leaders.">
-<link rel="icon" type="image/png" href="brand/favicon.png">
-<link rel="apple-touch-icon" href="brand/favicon.png">
+<link rel="icon" type="image/png" href="brand/favicon.png?v=2">
+<link rel="shortcut icon" type="image/png" href="brand/favicon.png?v=2">
+<link rel="apple-touch-icon" href="brand/favicon.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wdth,wght@62..125,400..800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
@@ -160,6 +161,35 @@ nav.main a.all-btn{color:var(--pinkd);font-weight:800}
 .pass .ph .cube{width:55%}
 .pass .nm{height:.9em;margin:.3em 2.4em;background:#111;border-radius:.2em}.pass .nm.s{background:#ccc;margin-right:5em}
 .pass .ft{margin-top:auto;background:#000;color:#fff;font:800 .75em/2.6 Archivo,sans-serif;font-stretch:125%;letter-spacing:.1em;text-transform:uppercase;text-align:center}
+/* agency pin board */
+.board{width:31em;height:22em;background:#efe6d5;border:.9em solid #111;border-radius:.5em;position:relative;overflow:hidden;
+  background-image:radial-gradient(rgba(0,0,0,.11) .09em,transparent .1em);background-size:1.1em 1.1em}
+.board svg.str{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.board .pin{position:absolute;z-index:2;box-shadow:0 .45em 1.1em -.3em rgba(0,0,0,.35);padding:.7em .8em;color:#111;font-family:Archivo,sans-serif}
+.board .pin::before{content:"";position:absolute;top:-.32em;left:50%;width:.75em;height:.75em;margin-left:-.375em;border-radius:50%;background:var(--pc,var(--pink));border:.12em solid #111;box-shadow:0 .12em .2em rgba(0,0,0,.3)}
+.board .p1{left:1.3em;top:1.5em;width:9.2em;background:#fff;transform:rotate(-4deg);--pc:#fe0081}
+.board .p1 b{display:block;font:400 1.45em/.95 Anton,Impact,sans-serif;text-transform:uppercase}
+.board .p1 span{display:block;font:italic 1.05em/1.15 "Instrument Serif",Georgia,serif;margin-top:.25em;color:#444}
+.board .p2{right:1.4em;top:1.3em;width:10.4em;background:#111;color:#fff;transform:rotate(3deg);--pc:#fff}
+.board .p2 small{display:block;font:800 .6em Archivo,sans-serif;font-stretch:125%;letter-spacing:.1em;text-transform:uppercase;color:#ff7ab8}
+.board .p2 b{display:block;font:400 2em/1 Anton,Impact,sans-serif;margin:.1em 0 .35em}
+.board .p2 .bars{display:flex;align-items:flex-end;gap:.35em;height:3.2em;border-bottom:.1em solid #555;padding-bottom:.15em}
+.board .p2 .bars i{flex:1;background:#666;height:var(--h);transform-origin:bottom;animation:grow 2.2s ease-in-out infinite alternate}
+.board .p2 .bars i:last-child{background:var(--pink)}
+.board .p3{left:11.3em;top:2.1em;width:6.4em;height:6.4em;background:#ffe074;transform:rotate(5deg);--pc:#111;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.board .p3 b{font:400 1.35em/.95 Anton,Impact,sans-serif;text-transform:uppercase}
+.board .p3 span{font:800 .6em Archivo,sans-serif;margin-top:.35em;letter-spacing:.06em;text-transform:uppercase}
+.board .p4{left:2em;bottom:1.4em;width:11em;background:#fff;transform:rotate(2deg);--pc:#000}
+.board .p4 small{display:block;font:800 .58em Archivo,sans-serif;font-stretch:125%;letter-spacing:.09em;text-transform:uppercase;color:var(--pinkd);margin-bottom:.3em}
+.board .p4 svg{display:block;width:100%;height:3.8em}
+.board .p5{left:14em;bottom:1.6em;width:6.8em;background:var(--pink);color:#fff;transform:rotate(-5deg);--pc:#ffe074;text-align:center}
+.board .p5 b{display:block;font:400 1.5em/1 Anton,Impact,sans-serif;text-transform:uppercase}
+.board .p5 span{display:block;font:italic .95em/1.1 "Instrument Serif",Georgia,serif;margin-top:.2em}
+.board .p6{right:1.5em;bottom:1.3em;width:8em;background:#fff;transform:rotate(-2.5deg);--pc:#fe0081}
+.board .p6 small{display:block;font:800 .58em Archivo,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:#555}
+.board .p6 b{display:block;font:400 1.9em/1 Anton,Impact,sans-serif;color:var(--pinkd);margin:.1em 0}
+.board .p6 .ln{height:.35em;background:#eee;border-radius:1em;overflow:hidden;margin-top:.35em}
+.board .p6 .ln i{display:block;height:100%;width:78%;background:#111}
 
 /* ================= HOME: hero ================= */
 .hero{position:relative;height:100svh;min-height:620px;overflow:hidden;background:var(--bg)}
@@ -691,7 +721,7 @@ window.M2C = {
     { title: 'Creative careers', medium: 'cover', label: 'Publication', text: 'Design, content and the ideas behind every campaign and cover.' },
     { title: 'Broadcast & journalism', medium: 'broadcast', label: 'Broadcast', text: 'News, sports and live TV, from the newsroom to the control room.' },
     { title: 'Entertainment', medium: 'film', label: 'Film & TV', text: 'Film, television, music and the studios that make them.' },
-    { title: 'Influencer marketing', medium: 'social', label: 'Social media', text: 'Creators, brands and the partnerships between them.' },
+    { title: 'Ad agencies', medium: 'board', label: 'Strategy', text: 'Creative shops, media buying and the teams shaping brand campaigns.' },
     { title: 'Early career pathways', medium: 'pass', label: 'Careers', text: 'Internships, programs and how students land the first role.' }
   ],
 
@@ -709,7 +739,8 @@ window.M2C = {
     { group: 'Chairs', name: 'Caleb King', role: 'Partnerships Chair', linkedin: 'https://www.linkedin.com/in/caleb-king-936b03321/', photo: 'photos/caleb-king.jpg' },
     { group: 'Chairs', name: 'Lila Allen', role: 'Partnerships Chair', linkedin: 'https://www.linkedin.com/in/lila-allen-/', photo: 'photos/lila-allen.jpg' },
     { group: 'Chairs', name: 'Caroline Kegg', role: 'Design Chair', linkedin: 'https://www.linkedin.com/in/caroline-kegg-948710361/', photo: 'photos/caroline-kegg.jpg' },
-    { group: 'Chairs', name: 'Vera Lin', role: 'Event Planning Chair', linkedin: 'https://www.linkedin.com/in/vera--lin?utm_source=share_via&utm_content=profile&utm_medium=member_ios', photo: 'photos/vera-lin.jpg' }
+    { group: 'Chairs', name: 'Vera Lin', role: 'Event Planning Chair', linkedin: 'https://www.linkedin.com/in/vera--lin?utm_source=share_via&utm_content=profile&utm_medium=member_ios', photo: 'photos/vera-lin.jpg' },
+    { group: 'Chairs', name: 'Chloé Nicholes', role: 'Event Planning Chair', linkedin: 'https://www.linkedin.com/in/chloenicholes/?skipRedirect=true', photo: 'photos/chloe-nicholes.jpg' }
   ],
 
   groupPhotos: [
@@ -754,6 +785,7 @@ window.M2C = {
     { name: 'WOLV-TV', url: 'https://www.wolvtv.org', logo: 'logos/wolv-tv.png' },
     { name: 'M-agination', url: 'https://www.m-aginationfilms.com', logo: 'logos/m-agination.png' },
     { name: 'Michigan Advertising & Marketing', url: 'https://umichmam.org', logo: 'logos/mam.png' },
+    { name: 'The Michigan Daily', url: 'https://www.michigandaily.com', logo: 'logos/michigan-daily.png' },
     { name: 'Kappa Theta Pi (KTP)', url: 'https://www.ktpmichigan.com', logo: 'logos/ktp.png' }
   ]
 };
@@ -793,6 +825,13 @@ const PROPS={
   phone:()=>`<div class="prop phone shadow"><div class="scr"><div class="hd"><i></i>m2c.umich</div><div class="post pic"></div><div class="ac">${heart}<span>Liked by the media</span></div><div class="cap lines"></div></div></div>`,
   stream:()=>`<div class="prop stream shadow"><div class="sh2"><span>Now streaming</span><b>Tech in media</b></div><div class="row"><i></i><i></i><i></i><i></i></div><div class="bar"></div></div>`,
   ads:()=>`<div class="prop ads shadow"><span class="adtag">Advertisement</span><b>Your ad here</b><div class="chart"><i style="--h:30%"></i><i style="--h:48%"></i><i style="--h:40%"></i><i style="--h:66%"></i><i style="--h:90%"></i></div></div>`,
+  board:()=>`<div class="prop board shadow"><svg class="str" viewBox="0 0 310 220" fill="none"><path d="M58 22 C 110 10, 130 28, 148 34 M160 34 C 195 16, 225 18, 246 22 M68 128 C 112 105, 135 120, 174 134 M186 138 C 218 120, 238 124, 255 130" stroke="#fe0081" stroke-width="1.6" stroke-dasharray="4 3" opacity=".65"/></svg>`+
+    `<div class="pin p1"><b>Big Idea #04</b><span>Pitch deck v3 — launch spot</span></div>`+
+    `<div class="pin p3"><b>Q4 Brief</b><span>Gen Z audio</span></div>`+
+    `<div class="pin p2"><small>Campaign lift</small><b>+42%</b><div class="bars"><i style="--h:34%"></i><i style="--h:52%"></i><i style="--h:44%"></i><i style="--h:76%"></i><i style="--h:96%"></i></div></div>`+
+    `<div class="pin p4"><small>Reach index · 12wk</small><svg viewBox="0 0 120 42" fill="none"><path d="M2 36 L22 30 L42 33 L62 18 L82 22 L102 8 L118 4" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 36 L22 30 L42 33 L62 18 L82 22 L102 8 L118 4 L118 42 L2 42 Z" fill="rgba(254,0,129,.18)"/><circle cx="102" cy="8" r="3.5" fill="#fe0081"/></svg></div>`+
+    `<div class="pin p5"><b>Mood</b><span>Bold · Loud</span></div>`+
+    `<div class="pin p6"><small>ROI target</small><b>3.8x</b><div class="ln"><i></i></div></div></div>`,
   pass:()=>`<div class="prop pass shadow"><div class="p">Press</div><div class="ph">${cube(false)}</div><div class="nm"></div><div class="nm s"></div><div class="ft">M2C · 2027 Summit</div></div>`,
   cover:()=>PROPS.mag({line:'Creative careers',sub:'Design, content & the big idea',dark:true}),
   broadcast:()=>PROPS.tv(),film2:()=>PROPS.clap(),social:()=>PROPS.phone()
@@ -849,7 +888,7 @@ function sayStep(){const r=$('#say').getBoundingClientRect();if(r.bottom<0||r.to
 
 /* ---- the 2027 issue: one magazine page per programming area, stacked as you scroll ---- */
 const AREAS=D.areas.length?D.areas:[{title:'Media careers',medium:'cover',label:'Publication',text:''}];
-const ART={stream:'stream',ads:'ads',cover:'cover',broadcast:'tv',film:'clap',social:'phone',pass:'pass'};
+const ART={stream:'stream',ads:'ads',cover:'cover',broadcast:'tv',film:'clap',social:'phone',news:'news',board:'board',pass:'pass'};
 const issue=$('#issue'),pagesEl=$('#pages');
 issue.style.setProperty('--n',AREAS.length);
 pagesEl.innerHTML=AREAS.map((a,i)=>`<article class="page"><div class="art">${prop(ART[a.medium]||'mag')}</div><div class="txt"><span class="no">${pad(i+1)}</span><h3>${esc(a.title)}</h3><p>${esc(a.text)}</p><div class="chips"><span class="chipx p">${esc(a.label||'Media')}</span><span class="chipx">2027</span></div></div></article>`).join('');
