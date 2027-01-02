@@ -742,7 +742,8 @@ window.M2C = {
     { group: 'Chairs', name: 'Vera Lin', role: 'Event Planning Chair', linkedin: 'https://www.linkedin.com/in/vera--lin?utm_source=share_via&utm_content=profile&utm_medium=member_ios', photo: 'photos/vera-lin.jpg' },
     { group: 'Chairs', name: 'Chloé Nicholes', role: 'Event Planning Chair', linkedin: 'https://www.linkedin.com/in/chloenicholes/?skipRedirect=true', photo: 'photos/chloe-nicholes.jpg' },
     { group: 'Chairs', name: 'Logan Savarie', role: 'Marketing Chair', linkedin: 'https://www.linkedin.com/in/logan-savarie-649a8b3b5?utm_source=share_via&utm_content=profile&utm_medium=member_ios', photo: 'photos/logan-savarie.jpg' },
-    { group: 'Chairs', name: 'Braden Kendall', role: 'Internal Chair', linkedin: 'https://www.linkedin.com/in/braden-kendall-229635397/', photo: 'photos/braden-kendall.jpg' }
+    { group: 'Chairs', name: 'Braden Kendall', role: 'Internal Chair', linkedin: 'https://www.linkedin.com/in/braden-kendall-229635397/', photo: 'photos/braden-kendall.jpg' },
+    { group: 'Board Advisor', name: 'Greg Braun', role: 'Board Advisor', linkedin: 'https://www.linkedin.com/in/greg-braun-7b69727/', photo: 'photos/greg-braun.jpg' }
   ],
 
   groupPhotos: [
@@ -931,12 +932,13 @@ const noshot=`<div class="noshot">${cube(false)}<span>Headshot coming soon</span
 const shot=p=>p.photo?`<img src="${esc(p.photo)}" alt="Headshot of ${esc(p.name)}" loading="lazy">`:noshot;
 const team=D.team.filter(p=>!isPh(p.name));
 const PAGES=[];
-PAGES.push({html:`<div class="pgi cover"><div class="mast">M2C</div><div class="iss"><span>The board issue</span><span>2026–27</span></div>${cube(false,{inv:true})}<div class="big">Meet the students building M2C<span>${team.length} board members inside</span></div><div class="bc"></div><div class="hint">Swipe →</div></div>`});
+const magTeam=team.filter(p=>p.group!=='Board Advisor'); // advisors are not in the magazine
+PAGES.push({html:`<div class="pgi cover"><div class="mast">M2C</div><div class="iss"><span>The board issue</span><span>2026–27</span></div>${cube(false,{inv:true})}<div class="big">Meet the students building M2C<span>${magTeam.length} board members inside</span></div><div class="bc"></div><div class="hint">Swipe →</div></div>`});
 PAGES.push({toc:true});
 const GP=(D.groupPhotos||[]).filter(g=>g&&g.photo);
 const photoPage=g=>({html:`<div class="pgi photo"><img src="${esc(g.photo)}" alt="${esc(g.caption||'The M2C board')}" loading="lazy"><div class="cap">${g.kicker?`<span class="k">${esc(g.kicker)}</span>`:''}${g.caption?`<p>${esc(g.caption)}</p>`:''}</div></div>`});
 if(GP[0])PAGES.push(photoPage(GP[0]));
-team.forEach(p=>PAGES.push({p}));
+magTeam.forEach(p=>PAGES.push({p}));
 GP.slice(1).forEach(g=>PAGES.push(photoPage(g)));
 PAGES.push({html:`<div class="pgi blank">More of the team, coming soon.</div>`});
 if(PAGES.length%2===0)PAGES.push({html:`<div class="pgi blank"><span style="width:80px">${cube(false)}</span></div>`});
