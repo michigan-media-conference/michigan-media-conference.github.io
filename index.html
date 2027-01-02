@@ -938,7 +938,8 @@ const photoPage=g=>({html:`<div class="pgi photo"><img src="${esc(g.photo)}" alt
 if(GP[0])PAGES.push(photoPage(GP[0]));
 team.forEach(p=>PAGES.push({p}));
 GP.slice(1).forEach(g=>PAGES.push(photoPage(g)));
-if(PAGES.length%2===0)PAGES.push({html:`<div class="pgi blank">More of the team, coming soon.</div>`});
+PAGES.push({html:`<div class="pgi blank">More of the team, coming soon.</div>`});
+if(PAGES.length%2===0)PAGES.push({html:`<div class="pgi blank"><span style="width:80px">${cube(false)}</span></div>`});
 PAGES.push({html:`<div class="pgi backc">${cube(false,{inv:true})}<p>Bringing media leaders. <em>Building media leaders.</em></p></div>`});
 const pageHTML=(pg,n)=>{if(pg.html)return pg.html;
   if(pg.toc){let g='',rows='';PAGES.forEach((q,i)=>{if(!q.p)return;if(q.p.group!==g){g=q.p.group;rows+=`<li><span class="g">${esc(g)}</span></li>`}
